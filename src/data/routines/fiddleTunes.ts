@@ -1,0 +1,333 @@
+import type { Routine } from '../../types/practice';
+import { parseMeasure } from '../tabBuilder';
+
+export const FIDDLE_TUNE_ROUTINES: Routine[] = [
+  {
+    id: 'FT-01',
+    title: 'Key of G Mixolydian Drive',
+    subtitle: 'Salt Creek / Red Haired Boy flatpicking DNA',
+    category: 'fiddle-tunes',
+    tier: 2,
+    key: 'G',
+    capoNote: 'Open G (Capo 2 = A Mixolydian)',
+    paretoWhy:
+      'Dozens of iconic jam tunes live in G or A Mixolydian. Mastering the F-natural (b7) pivot unlocks instant lead fluency at every bluegrass circle.',
+    tags: ['mixolydian', 'salt-creek', 'f-chord', 'fiddle-tune'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'G Mixolydian Scale Groove',
+        durationSeconds: 120,
+        targetBpm: 120,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Spotlight the flat 7th (F-natural on D:3 and e:1). That single lowered note transforms sweet major into gritty mountain fiddle drive.',
+        focusGoal: 'Clean F-natural intonation and steady alternate-picked tone.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! 5:0:U 5:2:D 4:0:U 4:2:D 4:3:U 3:0:D 3:2:U'),
+          parseMeasure('F', '4:3:D! 3:0:U 3:2:D 2:0:U 2:1:D 2:3:U 1:0:D 1:1:U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'G↔F Chord-Pivot Lines',
+        durationSeconds: 150,
+        targetBpm: 136,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Outline the F triad (4:3, 3:2, 2:1) decisively on the F measure, then snap right back into open G strings without hesitating.',
+        focusGoal: 'Hear the unmistakable G → F → G harmonic lift in your picking alone.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '2:3:D! 2:0:U 3:2:D 3:0:U 4:2:D 4:0:U 4:2:D 3:0:U'),
+          parseMeasure('F', '4:3:D! 3:2:U 2:1:D 3:2:U 4:3:D 4:2:U 4:0:D 5:2:U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'Driving Salt-Style A-Part Cell',
+        durationSeconds: 180,
+        targetBpm: 154,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Lean slightly forward on Beat 1 of each phrase while keeping your upstrokes light and snappy. Let open B and G strings propel the momentum.',
+        focusGoal: 'Relentless forward pocket through all 4 bars at 154+ BPM.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '3:0:D! 2:0:U 2:3:D 2:0:U 1:0:D 1:3:U 1:0:D 2:3:U'),
+          parseMeasure('F', '1:1:D! 2:1:U 3:2:D 2:1:U 1:1:D 1:0:U 2:3:D 2:0:U'),
+          parseMeasure('G', '3:0:D! 3:2:U 2:0:D 2:3:U 2:0:D 3:2:U 3:0:D 4:3:U'),
+          parseMeasure('D', '4:0:D! 4:2:U 4:0:D 5:2:U 5:0:D 5:2:U 6:3:D! .'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Full G–F–C–D–G Break Loop',
+        durationSeconds: 150,
+        targetBpm: 166,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Play this like you’re stepping up to the single center mic in front of a band. Punch the melody notes and keep the ending G-run fearless.',
+        focusGoal: 'Zero timing dips transitioning between single-note fiddle runs and the turnaround.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '1:3:D! 1:0:U 2:3:D 2:0:U 3:0:D 2:0:U 2:3:D 1:0:U'),
+          parseMeasure('F', '1:1:D! 1:0:U 2:3:D 2:1:U 3:2:D 3:0:U 4:3:D 4:0:U'),
+          parseMeasure('C', '5:3:D! 4:2:U 4:0:D 4:2:U 3:0:D 2:1:U 2:0:D 3:0:U'),
+          parseMeasure('G', '4:2:D! 4:0:U 5:2:D 5:0:U 5:2:H 4:0:D 6:3:D! .'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'FT-02',
+    title: 'Key of D Fiddle Mechanics',
+    subtitle: 'Whiskey Before Breakfast DNA with open D & A drones',
+    category: 'fiddle-tunes',
+    tier: 2,
+    key: 'D',
+    capoNote: 'Open D (Standard tuning)',
+    paretoWhy:
+      'Key of D fiddle tunes dominate jam nights. Pairing fretted melodies with ringing open D and A strings produces massive fiddle-like resonance on acoustic guitar.',
+    tags: ['key-of-d', 'whiskey', 'drones', 'fiddle-tune'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'D Major Open-Drone Bounce',
+        durationSeconds: 120,
+        targetBpm: 116,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Play cleanly between the D and G strings on the signature ascending D-major run. Let the open D root sustain under Beat 1.',
+        focusGoal: 'Sweet intonation on the F# (D:4) and C# (B:2) notes.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('D', '4:0:D! 4:2:U 4:4:D 3:0:U 3:2:D 2:0:U 2:2:D 2:3:U'),
+          parseMeasure('D', '2:3:D! 2:2:U 2:0:D 3:2:U 3:0:D 4:4:U 4:2:D 4:0:U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'G–D–A Arpeggio Crossings',
+        durationSeconds: 150,
+        targetBpm: 130,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Keep your index finger grounded as a pivot on G:2 across the D and A chord shapes. Less lifting equals cleaner, faster fiddle lines.',
+        focusGoal: 'Crisp cross-string arpeggio clarity with zero string buzz.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('D', '4:0:D! 3:2:U 2:3:D 1:2:U 2:3:D 3:2:U 4:0:D 4:4:U'),
+          parseMeasure('G', '3:0:D! 2:0:U 2:3:D 1:3:U 2:3:D 2:0:U 3:0:D 3:2:U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'Double-Note Drone Drive',
+        durationSeconds: 180,
+        targetBpm: 148,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Notice how the repeated open A (or G:2) anchor stabilizes your pick hand at speed. Keep your pick hovering close to the center strings.',
+        focusGoal: 'Smooth fiddle-saw feel—no spiky accents, just continuous rolling energy.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('D', '4:0:D! 4:4:U 3:2:D 4:4:U 2:3:D 4:4:U 1:2:D 2:3:U'),
+          parseMeasure('G', '1:3:D! 1:2:U 1:0:D 2:3:U 2:0:D 3:2:U 3:0:D 4:4:U'),
+          parseMeasure('D', '4:0:D! 4:2:U 4:4:D 3:2:U 2:3:D 2:2:U 2:0:D 3:2:U'),
+          parseMeasure('A', '3:0:D! 3:2:U 2:0:D 2:2:U 2:3:D 2:2:U 2:0:D 3:2:U'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Morning-Dew D Fiddle Break',
+        durationSeconds: 150,
+        targetBpm: 160,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Sing the melody inside your head as you play the 4-bar break. Your right hand will naturally phrase the breathing points.',
+        focusGoal: 'Musical, danceable bounce—clean enough for a recording session.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('D', '4:0:D! 4:2:U 4:4:D 3:2:U 2:3:D 1:2:U 1:0:D 2:3:U'),
+          parseMeasure('G', '1:3:D! 1:2:U 1:0:D 2:3:U 3:0:D 3:2:U 3:0:D 4:4:U'),
+          parseMeasure('D', '4:0:D! 3:2:U 2:3:D 1:2:U 1:0:D 2:3:U 2:2:D 2:0:U'),
+          parseMeasure('A', '3:2:D! 3:0:U 4:4:D 4:2:U 4:4:D 4:2:U 4:0:D! .'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'FT-03',
+    title: 'Key of C Flatpicking',
+    subtitle: 'Beaumont Rag / Billy in the Lowground agility',
+    category: 'fiddle-tunes',
+    tier: 3,
+    key: 'C',
+    capoNote: 'Open C (Capo 2 = D)',
+    paretoWhy:
+      'Playing out of open C forces stronger 3rd- and 4th-finger fretting, fixes weak ring-finger timing, and opens up crisp G7 ragtime turnaround vocabulary.',
+    tags: ['key-of-c', 'ragtime', 'beaumont', 'g7-turnaround'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'C-Position Ring & Pinky Warmup',
+        durationSeconds: 120,
+        targetBpm: 124,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Anchor your C shape cleanly and reach smoothly with your pinky to B:3 and e:3. Avoid collapsing your left-hand wrist forward.',
+        focusGoal: 'Matched clarity between weak ring/pinky notes and open strings.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('C', '5:3:D! 4:0:U 4:2:D 3:0:U 2:1:D 2:3:U 1:0:D 1:3:U'),
+          parseMeasure('C', '1:3:D! 1:0:U 2:3:D 2:1:U 3:0:D 4:2:U 4:0:D 5:3:U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'Syncopated C–F Rag Bounce',
+        durationSeconds: 150,
+        targetBpm: 140,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Accent the playful ragtime offbeats (!) on 2& and 4. Think light, crisp, smiling bounce—never heavy banging.',
+        focusGoal: 'Elastic groove while locking onto every eighth-note grid slot.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('C', '1:0:D! 2:1:U 3:0:D 1:3:U! 1:0:D 2:3:U 2:1:D 3:0:U'),
+          parseMeasure('F', '1:1:D! 2:1:U 3:2:D 1:3:U! 1:1:D 1:0:U 2:3:D 2:1:U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'G7 Turnaround Fire Drill',
+        durationSeconds: 180,
+        targetBpm: 160,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'On the G7 measure, let the tritone between B (2:0) and F (1:1 or 4:3) sparkle clearly before launching home into C.',
+        focusGoal: 'Clean high-speed arpeggio turns across C, F, and G7.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('C', '5:3:D! 4:2:U 3:0:D 2:1:U 1:0:D 2:3:U 2:1:D 3:0:U'),
+          parseMeasure('F', '4:3:D! 3:2:U 2:1:D 1:1:U 1:0:D 2:1:U 3:2:D 4:3:U'),
+          parseMeasure('G7', '6:3:D! 4:0:U 3:0:D 1:1:U 1:0:D 2:3:U 2:0:D 3:0:U'),
+          parseMeasure('C', '4:2:D! 4:0:U 5:3:D 5:2:U 5:0:D 5:2:U 5:3:D! .'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Ragtime-Flatpick C Etude',
+        durationSeconds: 150,
+        targetBpm: 172,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Keep your pick depth razor-shallow on the plain B and e strings so the ragtime melody sings with sparkling trebles.',
+        focusGoal: 'Effortless high-speed execution of the full C–F–G7–C progression.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('C', '1:3:D! 1:0:U 2:3:D 2:1:U 3:2:D 3:0:U 4:2:D 3:0:U'),
+          parseMeasure('F', '2:1:D! 1:1:U 1:0:D 2:1:U 3:2:D 3:0:U 4:3:D 4:2:U'),
+          parseMeasure('G7', '4:3:D! 4:0:U 3:0:D 2:0:U 2:3:D 2:0:U 3:0:D 4:3:U'),
+          parseMeasure('C', '4:2:D! 3:0:U 2:1:D 1:0:U 2:3:D 2:1:U 5:3:D! .'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'FT-04',
+    title: 'Modal Minor Fiddle Drive',
+    subtitle: 'Jerusalem Ridge / Clinch Mountain intense minor attack',
+    category: 'fiddle-tunes',
+    tier: 3,
+    key: 'Am',
+    capoNote: 'Open Am (Capo 2 = Bm)',
+    paretoWhy:
+      'Minor modal tunes reward dramatic dynamic contrast—punchy double-stops, haunting open-string drones, and sudden rhythmic stops that sharpen right-hand control.',
+    tags: ['minor-modal', 'am', 'double-stops', 'jerusalem-ridge'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'A Minor Pentatonic Punch',
+        durationSeconds: 120,
+        targetBpm: 128,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Dig slightly deeper into the A and D strings on Beat 1 for dark brooding tone, then release quickly on the open G and B strings.',
+        focusGoal: 'Haunting minor clarity with razor-tight rhythmic stops.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('Am', '5:0:D! 4:2:U 3:2:D 3:0:U 4:2:D 4:0:U 5:3:D 5:0:U'),
+          parseMeasure('G', '6:3:D! 5:0:U 5:2:D 4:0:U 3:0:D 4:0:U 5:3:D 5:0:U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'Modal Double-Stop Punches',
+        durationSeconds: 150,
+        targetBpm: 144,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Strike both strings of each double-stop strictly together in one crisp micro-slash—don’t drag slowly across them like a lazy strum.',
+        focusGoal: 'Tight, percussive double-stop resonance alternating with single-note tails.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('Am', '4:2+3:2:D! . 3:0:D 3:2:U 2:1+3:2:D! . 2:0:D 3:2:U'),
+          parseMeasure('G', '4:0+3:0:D! . 4:2:D 4:0:U 5:0+4:2:D! . 5:3:D 5:0:U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'Relentless Minor Stream (164 BPM)',
+        durationSeconds: 180,
+        targetBpm: 164,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Keep your fretting thumb planted low behind the neck on the Am-to-G shifts. Notice how the open G and e strings act as lightning-fast pivots.',
+        focusGoal: 'Zero hesitation crossing from A minor into E minor tension bars.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('Am', '2:1:D! 1:0:U 2:3:D 2:1:U 3:2:D 3:0:U 4:2:D 3:0:U'),
+          parseMeasure('G', '3:0:D! 2:0:U 2:3:D 2:0:U 3:2:D 3:0:U 4:2:D 4:0:U'),
+          parseMeasure('Em', '4:2:D! 3:0:U 2:0:D 1:0:U 2:0:D 3:0:U 4:2:D 4:0:U'),
+          parseMeasure('Am', '5:0:D! 5:3:U 5:0:D 4:2:U 3:2:D 3:0:U 5:0:D! .'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'High-Lonesome Ridge Solo',
+        durationSeconds: 150,
+        targetBpm: 176,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Play the rests sharply—mute lightly with your fretting palm so the silence punches just as hard as the notes.',
+        focusGoal: 'Raw bluegrass fire locked dead-center to the 150° pendulum.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('Am', '1:3:D! 1:0:U 2:3:D 2:1:U 3:2:D 3:0:U 4:2:D 3:2:U'),
+          parseMeasure('G', '2:3:D! 2:0:U 3:0:D 2:0:U 3:0:D 4:0:U 5:2:D 5:0:U'),
+          parseMeasure('Am', '5:0+4:2:D! ~ 4:2:D 3:0:U 3:2:D 3:0:U 4:2:D 4:0:U'),
+          parseMeasure('Am', '5:3:D! 5:2:U 5:0:D 6:3:U 5:0:D! . ~ ~'),
+        ],
+      },
+    ],
+  },
+];

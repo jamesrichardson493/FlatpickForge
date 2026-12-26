@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ebony: #120f0d;
+  --color-mahogany: #1c1714;
+  --color-mahogany-elevated: #241d18;
+  --color-tortoise: #2d241e;
+  --color-ivory: #f5efe6;
+  --color-spruce: #c8b9a6;
+  --color-amber-pick: #f59e0b;
+  --color-brass: #d97706;
+  --color-upstroke: #38bdf8;
+  --color-emerald-clean: #34d399;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #120f0d;
+    color: #f5efe6;
+    font-family: var(--font-sans);
+  }
+}
+
+/* Subtle acoustic wood-grain ambient glow */
+.luthier-bg {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(217, 119, 6, 0.11), transparent 65%),
+    radial-gradient(ellipse 50% 40% at 90% 100%, rgba(120, 53, 15, 0.08), transparent 60%);
+}
+
+/* Custom sleek range slider for BPM and volume */
+input[type="range"].brass-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: #2d241e;
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].brass-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  border: 2px solid #120f0d;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45), 0 2px 6px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+input[type="range"].brass-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].brass-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+  border: 2px solid #120f0d;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.45), 0 2px 6px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #16120f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3a2e26;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4f3f33;
+}

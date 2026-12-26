@@ -1,0 +1,333 @@
+import type { Routine } from '../../types/practice';
+import { parseMeasure } from '../tabBuilder';
+
+export const VOCABULARY_ROUTINES: Routine[] = [
+  {
+    id: 'BV-01',
+    title: 'The G-Run & Cadence Arsenal',
+    subtitle: 'Master four essential bluegrass turnarounds in one session',
+    category: 'vocabulary',
+    tier: 1,
+    key: 'G',
+    capoNote: 'Open G (Capo 2 = A)',
+    paretoWhy:
+      'Every jammer expects crisp G-runs on the V–I resolution. Mastering 4 distinct G-run variations multiplies your musical authority immediately.',
+    tags: ['g-run', 'turnaround', 'lester-flatt', 'vocabulary'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'Classic Lester Flatt G-Run',
+        durationSeconds: 120,
+        targetBpm: 112,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Punch the hammer-on from A:0 to A:2 sharply, then ring the open D string like a bell. Keep the rhythm square and confident.',
+        focusGoal: 'Bold, unmistakable bluegrass authority on the D→G cadence.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('D', '4:0:D! 4:2:U 4:0:D 5:2:U 5:0:D 5:2:H 4:0:D 4:2:U'),
+          parseMeasure('G', '6:3:D! . 4:0+3:0+2:0:D 4:0+3:0+2:0:U 6:3:D! . 4:0+3:0+2:0:D .'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'Syncopated Rice-Style G-Run',
+        durationSeconds: 150,
+        targetBpm: 126,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Roll through the b3→3 (D:1→D:2 or A:1→A:2) with crisp bounce. Accent the syncopated offbeat right before resolving to open G.',
+        focusGoal: 'Clean bluesy slide/hammer phrasing without rushing the landing on Beat 1.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! 5:0:U 5:1:D 5:2:U 4:0:D 4:2:U 4:0:D 3:0:U!'),
+          parseMeasure('G', '3:3:D 3:2:P 3:0:U 4:2:D 4:0:U 5:2:D 6:3:D! .'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'Chromatic Walk-In Cadences',
+        durationSeconds: 180,
+        targetBpm: 144,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Keep your pick hand strictly alternating D-U through the chromatic walk (0-1-2) so speed stays silky even during dense cadences.',
+        focusGoal: 'Hit the target G note dead-on Beat 1 with resonant sustain.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! 4:0+3:0+2:0:D . 4:0:D 4:1:U 4:2:D 3:0:U 4:2:D'),
+          parseMeasure('G', '4:0:D! 5:2:U 5:1:D 5:0:U 6:3:D! . 4:0+3:0+2:0:D .'),
+          parseMeasure('D', '4:0:D! 3:2:U 3:0:D 4:4:U 4:2:D 4:1:U 4:0:D 5:2:U'),
+          parseMeasure('G', '5:0:D! 5:1:U 5:2:D 4:0:U 3:0:D! 4:0:U 6:3:D! .'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Full G–C–D–G Turnaround Suite',
+        durationSeconds: 150,
+        targetBpm: 156,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Treat the boom-chuck beats like a snare drum keeping the band tight, then burst effortlessly into the G-run at the end of bar 3.',
+        focusGoal: 'Smooth seam between rhythm strums and single-note G-run resolution.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! . 4:0+3:0+2:0:D . 5:2:D . 4:0+3:0+2:0:D .'),
+          parseMeasure('C', '5:3:D! . 4:2+3:0+2:1:D . 5:3:D 5:2:U 5:0:D 6:3:U'),
+          parseMeasure('D', '4:0:D! 4:2:U 4:0:D 3:2:U 3:0:D 4:4:U 4:2:D 4:0:U'),
+          parseMeasure('G', '6:3:D! 5:0:U 5:2:D 4:0:U 3:0:D! 4:0:U 6:3:D! .'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'BV-02',
+    title: 'Bluegrass Chromatics & Passing Tones',
+    subtitle: 'Inject instant drive with b3→3, b7→1, and #4→5 colors',
+    category: 'vocabulary',
+    tier: 2,
+    key: 'G',
+    capoNote: 'Open G (Capo 2 = A)',
+    paretoWhy:
+      'That unmistakable "high-lonesome" bluegrass bite comes from chromatic half-step tension resolving directly into chord tones on strong downbeats.',
+    tags: ['chromatics', 'blues-notes', 'enclosures', 'drive'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'b3→3 Major Resolution Motif',
+        durationSeconds: 120,
+        targetBpm: 116,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Play the minor 3rd (Bb) firmly—don’t shy away from the dissonance! Let it snap straight into the bright major 3rd (B) on the next downbeat.',
+        focusGoal: 'Intonation clarity and fearless attack on the chromatic passing tones.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '5:0:D! 5:1:U 5:2:D 4:0:U 3:0:D! 3:2:U 3:3:D 3:4:U'),
+          parseMeasure('G', '2:0:D! 3:3:U 3:2:D 3:0:U 4:2:D 4:1:U 4:0:D! .'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'Chromatic Enclosure Cells',
+        durationSeconds: 150,
+        targetBpm: 130,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Use one finger per fret (index=1, middle=2, ring=3, pinky=4) so chromatic clusters require zero hand shifting.',
+        focusGoal: 'Clean left-hand finger independence on the 1–2–3–4 chromatic spans.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '4:0:D! 4:1:U 4:2:D 3:0:U 3:2:D 3:3:U 3:4:D 2:0:U'),
+          parseMeasure('C', '4:2:D! 4:3:U 4:4:D 4:5:U 3:0:D 3:2:U 3:3:D 3:4:U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'High-Energy Blues-Grass Line',
+        durationSeconds: 180,
+        targetBpm: 150,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Keep chromatic notes slightly lighter than the landing chord tones. That dynamic shape turns a chromatic run into singing bluegrass phrasing.',
+        focusGoal: 'Zero muddy muting as the pinky drops onto frets 3 and 4 at speed.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '2:3:D! 2:2:U 2:1:D 2:0:U 3:3:D 3:2:U 3:0:D 4:2:U'),
+          parseMeasure('G', '4:1:D! 4:0:U 5:2:D 5:1:U 5:0:D 6:3:U 5:2:D 4:0:U'),
+          parseMeasure('C', '5:3:D! 4:0:U 4:1:D 4:2:U 3:0:D 3:1:U 3:2:D 2:1:U'),
+          parseMeasure('D', '4:0:D! 4:1:U 4:2:D 4:3:U 4:4:D 3:2:U 3:0:D 4:0:U'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Tony-Style Chromatic G Solo',
+        durationSeconds: 150,
+        targetBpm: 162,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Lean slightly into the b7 (F-natural on D:3) over the G chord for classic Mixolydian grit before sliding smoothly into the C chord.',
+        focusGoal: 'Deliver the entire 4-bar solo with unmistakable swagger and exact timing.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '4:3:D! 4:2:U 4:1:D 4:0:U 3:0:D! 3:2:U 3:3:D 3:4:U'),
+          parseMeasure('C', '2:1:D! 2:0:U 3:2:D 3:0:U 4:2:D 4:0:U 5:3:D! .'),
+          parseMeasure('D', '4:0:D! 3:2:U 3:3:D 3:4:U 2:3:D 2:2:U 2:1:D 2:0:U'),
+          parseMeasure('G', '3:3:D! 3:2:U 3:0:D 4:2:U 4:0:D 5:2:U 6:3:D! .'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'BV-03',
+    title: 'Hammer-On, Pull-Off & Slide Articulation',
+    subtitle: 'Make left-hand slurs sound as bold as your pick strokes',
+    category: 'vocabulary',
+    tier: 2,
+    key: 'G',
+    capoNote: 'Open G (Capo 2 = A)',
+    paretoWhy:
+      'Strategic slurs double your apparent speed while giving your right hand micro-rests. Weak slurs kill tone—drilling crisp percussive snaps transforms your sound overnight.',
+    tags: ['hammer-on', 'pull-off', 'slides', 'articulation'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'Percussive Hammer-On Snaps',
+        durationSeconds: 120,
+        targetBpm: 118,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Hammer with the bony tip of your finger right behind the fret wire like striking a piano key. Match the volume of the picked open string.',
+        focusGoal: 'Every hammered note rings loudly and evenly on the exact eighth-note slot.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '5:0:D! 5:2:H 4:0:D 4:2:H 3:0:D 3:2:H 2:0:D 2:3:H'),
+          parseMeasure('G', '4:0:D! 4:2:H 3:0:D 3:2:H 4:0:D 4:2:H 5:0:D 5:2:H'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'Snap-Flick Pull-Off Mechanics',
+        durationSeconds: 150,
+        targetBpm: 132,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'A pull-off is a miniature pluck sideways toward the floor—don’t just lift straight up! Flick the string cleanly without hitting the adjacent string.',
+        focusGoal: 'Crisp, full-bodied open string volume after every single pull-off.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '2:3:D! 2:0:P 3:2:D 3:0:P 4:2:D 4:0:P 5:2:D 5:0:P'),
+          parseMeasure('G', '1:3:D! 1:0:P 2:3:D 2:0:P 3:3:D 3:2:P 3:0:D .'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'Bluegrass Slide-to-Open Drive',
+        durationSeconds: 180,
+        targetBpm: 152,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Keep thumb pressure light during slides from fret 2→4 so the left hand skates effortlessly instead of dragging across the neck.',
+        focusGoal: 'Seamless rhythmic spacing combining slides, hammers, and pull-offs.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '3:2:D! 3:4:S 2:3:U 2:0:P 3:2:D 3:0:P 4:2:D 4:0:U'),
+          parseMeasure('G', '4:0:D! 4:2:H 3:0:D 3:2:H 3:4:S 2:3:U 3:0:D 2:0:U'),
+          parseMeasure('C', '4:0:D! 4:2:H 3:0:D 2:1:U 2:3:D 2:1:P 3:0:D 4:2:U'),
+          parseMeasure('D', '3:2:D! 3:4:S 2:3:U 2:0:P 3:2:D 3:0:P 4:0:D! .'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Expressive Slur-Driven Solo',
+        durationSeconds: 150,
+        targetBpm: 164,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Use the slurs to breathe and shape dynamic swells—let the phrase sing like a vocalist bending into a chorus note.',
+        focusGoal: 'Balanced volume and pinpoint timing between picked and slurred notes.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '5:0:D! 5:2:H 4:0:D 3:0:U 3:2:D 3:4:S 2:3:U 2:0:P'),
+          parseMeasure('G', '3:2:D! 3:0:P 4:2:D 4:0:P 5:2:D 5:0:P 6:3:D! .'),
+          parseMeasure('C', '5:3:D! 4:0:U 4:2:H 3:0:D 2:1:U 2:3:H 1:0:D 2:1:P'),
+          parseMeasure('D', '4:0:D! 3:0:U 3:2:H 2:3:D 3:2:P 3:0:U 6:3:D! .'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'BV-04',
+    title: 'Floating Open-String & Syncopated Licks',
+    subtitle: 'Signature modern bluegrass cascade & pedal-tone vocabulary',
+    category: 'vocabulary',
+    tier: 3,
+    key: 'G',
+    capoNote: 'Open G',
+    paretoWhy:
+      'Floating licks weave ringing open strings between fretted melody notes, creating the huge bell-like sustain heard on every modern bluegrass record.',
+    tags: ['floating', 'open-strings', 'modern-bluegrass', 'syncopation'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'Open G/B Bell-Tone Cascade',
+        durationSeconds: 120,
+        targetBpm: 128,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Arch your fretting fingers steeply so the open B and G strings ring uninterrupted underneath your moving melody notes.',
+        focusGoal: 'Zero accidental muting of the ringing open strings.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '2:3:D! 1:0:U 3:4:D 2:0:U 3:2:D 2:0:U 3:0:D 2:0:U'),
+          parseMeasure('G', '3:4:D! 2:0:U 3:2:D 2:0:U 4:4:D 3:0:U 4:2:D 3:0:U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'Floating 3-Note Waterfall',
+        durationSeconds: 150,
+        targetBpm: 144,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Let the ringing overlap! Don’t rush to stop notes—floating licks thrive on shimmering acoustic harp-like decay.',
+        focusGoal: 'Smooth, effortless shifting on the G string while keeping Beat 1 anchored.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '1:3:D! 2:0:U 3:4:D 1:3:U 2:0:D 3:4:U 1:2:D 2:0:U'),
+          parseMeasure('G', '1:0:D! 2:0:U 3:2:D 1:0:U 2:0:D 3:0:U 2:3:D 3:0:U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'Rapid Floating Position Shifts',
+        durationSeconds: 180,
+        targetBpm: 162,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Keep your eye on the target fret 1 beat early before sliding up to frets 5 and 7. Keep your thumb sliding gently behind the neck.',
+        focusGoal: 'Hit frets 5 and 7 dead-center without buzz or clipping the open strings.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '2:3:D! 1:0:U 3:4:D 2:3:U 1:0:D 3:4:U 2:0:D 3:2:U'),
+          parseMeasure('G', '1:5:D! 2:0:U 3:5:D 1:3:U 2:0:D 3:4:U 1:0:D 2:0:U'),
+          parseMeasure('C', '1:3:D! 2:1:U 3:0:D 1:0:U 2:1:D 3:0:U 2:3:D 3:0:U'),
+          parseMeasure('D', '1:5:D! 2:3:U 3:0:D 1:2:U 2:3:D 3:2:U 4:0:D! .'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Syncopated Festival Tag Lick',
+        durationSeconds: 150,
+        targetBpm: 174,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Drive the offbeat accents (!) like a mandolin cross-rhythm. Let the final open G chord bloom across the whole room.',
+        focusGoal: 'Clean high-register shimmer resolving straight into an earthy open G finish.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '1:3:D 2:0:U! 3:4:D 2:0:U 1:0:D! 2:3:U 3:2:D 3:0:U'),
+          parseMeasure('G', '2:0:D! 3:2:U 3:0:D 4:2:U! 3:0:D 4:0:U 5:2:D 4:0:U'),
+          parseMeasure('D', '3:2:D! 2:0:U 1:2:D 1:0:U! 2:3:D 3:2:U 4:4:D 4:0:U'),
+          parseMeasure('G', '5:0:D! 5:2:H 4:0:D 3:0:U 2:0:D! 3:0:U 6:3:D! .'),
+        ],
+      },
+    ],
+  },
+];

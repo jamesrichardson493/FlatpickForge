@@ -1,0 +1,333 @@
+import type { Routine } from '../../types/practice';
+import { parseMeasure } from '../tabBuilder';
+
+export const PRECISION_ROUTINES: Routine[] = [
+  {
+    id: 'PR-01',
+    title: 'String-Skipping & Wide Interval Accuracy',
+    subtitle: 'Jump across strings without grazing dead strings in between',
+    category: 'precision',
+    tier: 2,
+    key: 'G',
+    capoNote: 'Open G',
+    paretoWhy:
+      'String-skipping exposes every hidden millimeter of sloppy pick trajectory. Fixing wide skips instantly tightens all normal adjacent-string flatpicking.',
+    tags: ['string-skipping', 'accuracy', 'intervals', 'clean-picking'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: '1-String Skip Octave Pairs (D↔B)',
+        durationSeconds: 120,
+        targetBpm: 104,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Arc your pick gently over the skipped G string like hopping a small fence. Listen critically—zero sympathetic click from the G string!',
+        focusGoal: '100% pure isolated D and B string tones.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '4:0:D! 2:0:U 4:2:D 2:1:U 4:4:D 2:3:U 4:5:D 2:3:U'),
+          parseMeasure('G', '4:5:D! 2:3:U 4:4:D 2:1:U 4:2:D 2:0:U 4:0:D 2:0:U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: '2-String Skip Bass-to-Treble',
+        durationSeconds: 150,
+        targetBpm: 118,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Use subtle forearm rotation (pronation/supination) for 2-string jumps while keeping your wrist calm. Aim directly at the target string plane.',
+        focusGoal: 'Pinpoint strike landing dead-center on the high e string every time.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! 3:0:U 5:2:D 2:0:U 4:0:D 1:3:U 5:2:D 2:0:U'),
+          parseMeasure('C', '5:3:D! 2:1:U 4:2:D 1:0:U 5:3:D 2:1:U 4:2:D 1:3:U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'Wide-Interval Arpeggio Weave',
+        durationSeconds: 180,
+        targetBpm: 134,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Trust your spatial muscle memory—don’t stare down at the pickguard the entire time. Keep your gaze relaxed and listen for silent gaps between skips.',
+        focusGoal: 'Clean separation across every skipped string at 134+ BPM.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! 3:0:U 4:0:D 1:3:U 5:2:D 2:0:U 4:0:D 2:3:U'),
+          parseMeasure('C', '5:3:D! 2:1:U 4:2:D 1:0:U 3:0:D 1:3:U 4:2:D 2:1:U'),
+          parseMeasure('D', '4:0:D! 1:2:U 3:2:D 1:5:U 4:0:D 1:2:U 3:2:D 2:3:U'),
+          parseMeasure('G', '6:3:D! 2:0:U 4:0:D 1:3:U 3:0:D 1:0:U 6:3:D! .'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Angular Modern Bluegrass Etude',
+        durationSeconds: 150,
+        targetBpm: 144,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Shape the wide intervals dynamically—soften the lower pedal tones slightly so the leaping upper melody dances cleanly across the top.',
+        focusGoal: 'Effortless spatial accuracy across the full width of the guitar.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '4:0:D! 2:3:U 3:0:D 1:3:U 4:0:D 2:0:U 3:2:D 1:2:U'),
+          parseMeasure('C', '5:3:D! 2:1:U 4:2:D 1:0:U 5:3:D 2:3:U 4:2:D 1:3:U'),
+          parseMeasure('D', '4:0:D! 2:3:U 3:2:D 1:2:U 4:4:D 2:3:U 3:2:D 1:0:U'),
+          parseMeasure('G', '5:2:D! 2:0:U 4:0:D 1:3:U 2:0:D 3:0:U 6:3:D! .'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'PR-02',
+    title: 'Dynamic Ghosting & Backbeat Chop Accents',
+    subtitle: 'Command loudness contrast and mandolin-like groove inside 8th notes',
+    category: 'precision',
+    tier: 3,
+    key: 'G',
+    capoNote: 'Open G (Capo 2 = A)',
+    paretoWhy:
+      'Flatpicking without dynamics sounds like a sewing machine. Mastering instant accent-to-whisper control makes even slow solos hit twice as hard.',
+    tags: ['dynamics', 'accents', 'backbeat', 'groove'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'Backbeat 2 & 4 Accent Drill',
+        durationSeconds: 120,
+        targetBpm: 112,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Ghost the unaccented notes at 30% volume—barely kissing the string—then crack beats 2 and 4 with sharp wrist snap!',
+        focusGoal: 'Huge audible gap between ghost notes and accented backbeats.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '4:0:D 3:0:U 2:0:D! 3:0:U 4:0:D 3:0:U 2:0:D! 3:0:U'),
+          parseMeasure('G', '4:0:D 3:0:U 2:3:D! 3:0:U 4:0:D 3:0:U 2:0:D! 3:0:U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'Offbeat "&" Syncopation Snaps',
+        durationSeconds: 150,
+        targetBpm: 126,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Every accent now lands on an UPSTROKE! Snap upward cleanly using wrist flexion—don’t tense your thumb or yank your elbow.',
+        focusGoal: 'Powerful, clean upstroke accents that match downstroke tone.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '4:0:D 3:0:U! 4:2:D 3:0:U! 4:4:D 3:0:U! 4:2:D 3:0:U!'),
+          parseMeasure('C', '4:2:D 2:1:U! 3:0:D 2:1:U! 4:2:D 2:3:U! 3:0:D 2:1:U!'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'Shifting Accent Grid (3–3–2)',
+        durationSeconds: 180,
+        targetBpm: 142,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Keep your pick hand gliding seamlessly while ONLY the pressure on your thumb-index pinch pulses on each (!) marker.',
+        focusGoal: 'Crisp 3-3-2 bluegrass dance feel cutting straight through the tempo ramp.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '4:0:D! 4:2:U 3:0:D 3:2:U! 2:0:D 2:3:U 1:0:D! 2:3:U'),
+          parseMeasure('G', '1:3:D! 1:0:U 2:3:D 2:0:U! 3:2:D 3:0:U 4:2:D! 4:0:U'),
+          parseMeasure('C', '5:3:D! 4:2:U 3:0:D 2:1:U! 3:0:D 2:1:U 1:0:D! 2:1:U'),
+          parseMeasure('D', '4:0:D! 3:2:U 2:3:D 1:2:U! 2:3:D 3:2:U 4:0:D! .'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Punchy Dynamic Solo Showcase',
+        durationSeconds: 150,
+        targetBpm: 152,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Feel how dynamic contrast creates instant emotional tension and release—play the soft notes intimately so the accents explode.',
+        focusGoal: 'Expressive, musical command over every accented & ghosted eighth note.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D 5:0:U 5:2:D! 4:0:U 4:2:D 3:0:U! 2:0:D 2:3:U'),
+          parseMeasure('C', '2:1:D! 3:0:U 4:2:D 3:0:U! 2:1:D 1:0:U 2:3:D! 2:1:U'),
+          parseMeasure('D', '4:0:D 3:2:U! 2:3:D 1:2:U 1:0:D! 2:3:U 3:2:D! 4:0:U'),
+          parseMeasure('G', '5:0:D 5:2:H 4:0:D! 3:0:U 2:0:D! 3:0:U 6:3:D! .'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'PR-03',
+    title: 'Syncopated 3-Note Motifs Over 4/4',
+    subtitle: 'Progressive bluegrass polymetric phrasing across barlines',
+    category: 'precision',
+    tier: 3,
+    key: 'D',
+    capoNote: 'Open D',
+    paretoWhy:
+      'Floating 3-note cells over a 4/4 pulse (Tony Rice / Chris Thile / Billy Strings style) instantly elevates your improvisation past predictable square phrases.',
+    tags: ['polymetric', '3-over-4', 'progressive', 'key-of-d'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: '3-Note Cell Anchor in D',
+        durationSeconds: 120,
+        targetBpm: 120,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Lock your foot firmly to the 4/4 quarter-note pulse while your pick loops a crisp 3-note cell (D-F#-A). Trust the cycle to resolve!',
+        focusGoal: 'Zero drift against the 150° pendulum as the cell crosses Beat 1.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('D', '4:0:D! 3:2:U 2:3:D 4:0:U! 3:2:D 2:3:U 4:0:D! 3:2:U'),
+          parseMeasure('D', '2:3:D 4:0:U! 3:2:D 2:3:U 4:0:D! 3:2:U 2:3:D 4:0:U!'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'Descending 3-Note Triplet Feel',
+        durationSeconds: 150,
+        targetBpm: 134,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Notice your picking hand flips from D-U-D to U-D-U on every alternate cell! Embracing that flip permanently cures alternate-picking stiffness.',
+        focusGoal: 'Equal tone and attack whether the motif starts on Down or Up.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('D', '1:2:D! 2:3:U 3:2:D 1:2:U! 2:3:D 3:2:U 1:2:D! 2:3:U'),
+          parseMeasure('D', '3:2:D 1:2:U! 2:3:D 3:2:U 1:2:D! 2:3:U 3:2:D 1:2:U!'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'Moving Chord Polymetric Weave',
+        durationSeconds: 180,
+        targetBpm: 152,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Stay laser-focused on the accented cell tops (!) while the metronome keeps your inner clock unshakeable underneath.',
+        focusGoal: 'Fluid polymetric tension resolving smoothly on bar 4 Beat 1.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('D', '4:0:D! 3:2:U 2:3:D 4:0:U! 3:2:D 2:3:U 4:0:D! 3:2:U'),
+          parseMeasure('G', '3:0:D! 2:0:U 1:3:D 3:0:U! 2:0:D 1:3:U 3:0:D! 2:0:U'),
+          parseMeasure('A', '4:2:D! 3:2:U 2:2:D 4:2:U! 3:2:D 2:2:U 4:2:D! 3:2:U'),
+          parseMeasure('D', '1:2:D! 1:0:U 2:3:D 2:0:U 3:2:D 4:4:U 4:0:D! .'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Newgrass 3-Over-4 Solo Line',
+        durationSeconds: 150,
+        targetBpm: 164,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Enjoy the hypnotic wave sensation! Listen for how the polymetric ripple snaps straight back home into the crisp D resolution.',
+        focusGoal: 'Effortless forward momentum with spotless downstroke/upstroke balance.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('D', '1:2:D! 2:3:U 3:2:D 1:0:U! 2:3:D 3:2:U 2:0:D! 3:2:U'),
+          parseMeasure('G', '4:0:D 1:3:U! 2:0:D 3:0:U 1:0:D! 2:0:U 3:0:D 2:3:U!'),
+          parseMeasure('A', '2:2:D 3:2:U 4:2:D! 2:3:U 3:2:D 4:2:U! 2:2:D 3:0:U'),
+          parseMeasure('D', '4:4:D! 4:2:U 4:0:D 3:2:U 2:3:D 1:2:U 4:0:D! .'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'PR-04',
+    title: 'The 10-Minute Audition Gauntlet',
+    subtitle: 'Crosspicking + chromatics + speed bursts + full solo etude',
+    category: 'precision',
+    tier: 4,
+    key: 'G',
+    capoNote: 'Open G (Capo 2 = A)',
+    paretoWhy:
+      'Your ultimate daily diagnostic benchmark: 4 high-signal phases testing every core bluegrass mechanic back-to-back in a single relentless 10-minute sprint.',
+    tags: ['benchmark', 'gauntlet', 'all-in-one', 'burner'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'Gauntlet 1: Precision Crosspicking Roll',
+        durationSeconds: 120,
+        targetBpm: 144,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Start calm and centered. Dial in your lightest grip, shallowest pick depth, and cleanest intonation before the gauntlet accelerates.',
+        focusGoal: 'Zero wasted motion and razor-even tone on every roll note.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('G', '4:0:D/D! 3:0:U/D 2:0:D/U 4:0:U/D 3:0:D/D 2:0:U/U 4:0:D/D 3:0:U/U'),
+          parseMeasure('C', '4:2:D/D! 3:0:U/D 2:1:D/U 4:2:U/D 3:0:D/D 2:1:U/U 4:2:D/D 3:0:U/U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'Gauntlet 2: Chromatic Blues Enclosure',
+        durationSeconds: 150,
+        targetBpm: 162,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Keep your 4 left-hand fingers curved like arches right behind frets 1–4. Zero shifting, zero buzzing on the passing tones.',
+        focusGoal: 'Razor-sharp articulation across the chromatic runs at 162 BPM.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '2:3:D! 2:2:U 2:1:D 2:0:U 3:3:D 3:2:U 3:0:D 4:2:U'),
+          parseMeasure('C', '5:3:D! 4:0:U 4:1:D 4:2:U 3:0:D 3:2:U 3:3:D 3:4:U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'Gauntlet 3: String-Crossing Speed Push',
+        durationSeconds: 180,
+        targetBpm: 184,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Let your right shoulder drop. Breathe steadily through your nose as the BPM climbs—panicked tension is the only thing that stops speed.',
+        focusGoal: 'Clean string separation and crisp rhythm through the entire speed push.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '1:3:D! 2:0:U 1:2:D 2:0:U 1:0:D 2:3:U 2:0:D 3:0:U'),
+          parseMeasure('G', '3:2:D! 3:0:U 4:2:D 4:0:U 5:2:D 5:0:U 6:3:D! .'),
+          parseMeasure('D', '4:0:D! 3:2:U 2:3:D 1:2:U 1:0:D 2:3:U 3:2:D 4:0:U'),
+          parseMeasure('G', '4:0:D! 3:0:U 2:0:D 1:3:U 2:0:D 3:0:U 6:3:D! .'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Gauntlet 4: Full G–C–D–G Closer Etude',
+        durationSeconds: 150,
+        targetBpm: 196,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Deliver the closing solo with total authority. Blend tone, phrasing, speed, and rock-solid pocket straight to the final ringing G chord!',
+        focusGoal: 'Log a clean PB at 196 BPM (or your current Tempo Offset edge).',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! 5:0:U 5:2:D 4:0:U 3:0:D 3:2:U 2:0:D 2:3:U'),
+          parseMeasure('C', '1:0:D! 2:1:U 3:0:D 4:2:U 5:3:D 4:2:U 3:0:D 2:1:U'),
+          parseMeasure('D', '1:2:D! 1:0:U 2:3:D 2:0:U 3:2:D 4:4:U 4:2:D 4:0:U'),
+          parseMeasure('G', '5:0:D! 5:1:H 5:2:D 4:0:U 3:0:D! 4:0:U 6:3:D! .'),
+        ],
+      },
+    ],
+  },
+];

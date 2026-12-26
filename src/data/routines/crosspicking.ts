@@ -1,0 +1,333 @@
+import type { Routine } from '../../types/practice';
+import { parseMeasure } from '../tabBuilder';
+
+export const CROSSPICKING_ROUTINES: Routine[] = [
+  {
+    id: 'CP-01',
+    title: 'Forward Roll Ignition (G–C–D)',
+    subtitle: 'Lock the foundational 3-string bluegrass crosspicking roll',
+    category: 'crosspicking',
+    tier: 1,
+    key: 'G',
+    capoNote: 'Open G (Capo 2 = A, Capo 4 = B)',
+    paretoWhy:
+      'One forward roll pattern (bass-mid-high repeated across a 3-3-2 feel) unlocks 80% of classic bluegrass rhythm fills, ballads, and solo texture.',
+    tags: ['forward-roll', 'open-chords', 'economy-option', 'foundation'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'Open G Three-String Pulse',
+        durationSeconds: 120,
+        targetBpm: 96,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Anchor lightly near the bridge or float your pinky off the top. Keep the pick tip barely entering the string plane—volume comes from crisp release, not digging deep.',
+        focusGoal: 'Even tone and duration across the D, G, and B strings with zero buzz.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('G', '4:0:D/D! 3:0:U/D 2:0:D/U 4:0:U/D 3:0:D/D 2:0:U/U 4:0:D/D 3:0:U/U'),
+          parseMeasure('G', '4:0:D/D! 3:0:U/D 2:0:D/U 4:0:U/D 3:0:D/D 2:0:U/U 4:0:D/D 3:0:U/U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'G to C Chord Switch',
+        durationSeconds: 150,
+        targetBpm: 108,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Hold your C chord firmly 1 beat early mentally so the fretting fingers land together. Compare strict alternating (D-U-D-U) vs economy (D-D-U) to find your cleanest crosspick path.',
+        focusGoal: 'Seamless transition from open D-G-B strings to fretted C shape without dropping the beat.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('G', '4:0:D/D! 3:0:U/D 2:0:D/U 4:0:U/D 3:0:D/D 2:0:U/U 4:0:D/D 3:0:U/U'),
+          parseMeasure('C', '4:2:D/D! 3:0:U/D 2:1:D/U 4:2:U/D 3:0:D/D 2:1:U/U 4:2:D/D 3:0:U/U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'G–C–D–G Roll Acceleration',
+        durationSeconds: 180,
+        targetBpm: 124,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Shrink your right-hand sweep to the exact width of 3 strings (~1.5 cm). Let your wrist flex like shaking water off your fingertips instead of pumping your elbow.',
+        focusGoal: 'Keep the 3-3-2 accent (beats 1, 2&, 4) singing clearly as tempo climbs.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('G', '4:0:D/D! 3:0:U/D 2:0:D/U 4:0:U/D! 3:0:D/D 2:0:U/U 4:0:D/D! 3:0:U/U'),
+          parseMeasure('C', '4:2:D/D! 3:0:U/D 2:1:D/U 4:2:U/D! 3:0:D/D 2:1:U/U 4:2:D/D! 3:0:U/U'),
+          parseMeasure('D', '4:0:D/D! 3:2:U/D 2:3:D/U 4:0:U/D! 3:2:D/D 2:3:U/U 4:0:D/D! 3:2:U/U'),
+          parseMeasure('G', '4:0:D/D! 3:0:U/D 2:0:D/U 4:0:U/D! 3:0:D/D 2:0:U/U 6:3:D! .'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Rolling Bass-Root Cadence',
+        durationSeconds: 150,
+        targetBpm: 132,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Bring out the root bass note on beat 1 with a slight pick-angle tilt for warmth, then glide lighter across the treble strings so the groove breathes.',
+        focusGoal: 'Make the 4-bar loop sound like a driving rhythm guitar track, not a mechanical drill.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('G', '6:3:D! 3:0:U/D 2:0:D/U 4:0:U/D 3:0:D/D 2:0:U/U 4:0:D/D 3:0:U/U'),
+          parseMeasure('C', '5:3:D! 3:0:U/D 2:1:D/U 4:2:U/D 3:0:D/D 2:1:U/U 4:2:D/D 3:0:U/U'),
+          parseMeasure('D', '4:0:D! 3:2:U/D 2:3:D/U 1:2:U/U 4:0:D/D 3:2:U/D 2:3:D/U 3:2:U/U'),
+          parseMeasure('G', '6:3:D! 4:0:U/D 3:0:D/D 2:0:U/U 4:0:D/D 3:0:U/U 6:3:D! .'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'CP-02',
+    title: 'Backward & Mixed Roll Fluency',
+    subtitle: 'Reverse the arc and eliminate upstroke hesitation',
+    category: 'crosspicking',
+    tier: 2,
+    key: 'G',
+    capoNote: 'Open G (Capo 2 = A)',
+    paretoWhy:
+      'Players who only master forward rolls freeze on descending melody lines. Reversing the motion balances wrist flexion and doubles your improvisational symmetry.',
+    tags: ['backward-roll', 'mixed-roll', 'economy-option', 'symmetry'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'Pure Backward Roll (e-B-G)',
+        durationSeconds: 120,
+        targetBpm: 108,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Start on the high string with a crisp downstroke or relaxed upstroke. Keep the pick angled ~15° toward the headstock so trailing strings release silently.',
+        focusGoal: 'Matched volume between the treble melody note and the inner G string.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('G', '2:0:D/U! 3:0:U/U 4:0:D/D 2:0:U/U 3:0:D/D 4:0:U/D 2:0:D/U 3:0:U/U'),
+          parseMeasure('G', '1:3:D/U! 2:0:U/U 3:0:D/D 1:3:U/U 2:0:D/D 3:0:U/D 1:3:D/U 2:0:U/U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'Alternating Forward & Backward',
+        durationSeconds: 150,
+        targetBpm: 122,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Think of your pick hand tracing a tight oval over the strings. Beat 1 launches forward; Beat 3 folds cleanly backward with zero pause at the top string.',
+        focusGoal: 'Zero rhythmic hiccup on Beat 3 where the roll direction reverses.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('G', '4:0:D/D! 3:0:U/D 2:0:D/U 3:0:U/U 2:0:D/U! 3:0:U/U 4:0:D/D 3:0:U/U'),
+          parseMeasure('C', '4:2:D/D! 3:0:U/D 2:1:D/U 3:0:U/U 2:1:D/U! 3:0:U/U 4:2:D/D 3:0:U/U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'G–Em–C–D Mixed Roll Surge',
+        durationSeconds: 180,
+        targetBpm: 138,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Exhale on Beat 1 of each bar. Tension migrates to the right shoulder first during backward rolls—drop it consciously every time the chord changes.',
+        focusGoal: 'Clean articulation on the 3rd-string notes during fast Em→C→D shifts.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('G', '4:0:D/D! 3:0:U/D 2:0:D/U 1:3:U/U 2:0:D/U 3:0:U/U 4:0:D/D 3:0:U/U'),
+          parseMeasure('Em', '4:2:D/D! 3:0:U/D 2:0:D/U 1:0:U/U 2:0:D/U 3:0:U/U 4:2:D/D 3:0:U/U'),
+          parseMeasure('C', '5:3:D/D! 4:2:U/D 3:0:D/U 2:1:U/U 3:0:D/U 4:2:U/U 3:0:D/D 2:1:U/U'),
+          parseMeasure('D', '4:0:D/D! 3:2:U/D 2:3:D/U 1:2:U/U 2:3:D/U 3:2:U/U 4:0:D/D 3:2:U/U'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Banjo-Style Alternating Roll Groove',
+        durationSeconds: 150,
+        targetBpm: 148,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Accent the changing bass and highest melody note together in your mind—let the middle open strings float as a shimmering harmonic bed.',
+        focusGoal: 'Seamless drive across all 4 bars at jam-ready tempo.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('G', '4:0:D/D! 2:0:U/U 3:0:D/D 1:3:U/U! 2:0:D/U 3:0:U/U 4:0:D/D 3:0:U/U'),
+          parseMeasure('C', '5:3:D/D! 2:1:U/U 3:0:D/D 1:0:U/U! 2:1:D/U 3:0:U/U 4:2:D/D 3:0:U/U'),
+          parseMeasure('D', '4:0:D/D! 2:3:U/U 3:2:D/D 1:2:U/U! 2:3:D/U 3:2:U/U 4:0:D/D 3:2:U/U'),
+          parseMeasure('G', '6:3:D! 3:0:U/D 2:0:D/U 1:3:U/U! 2:0:D/U 3:0:U/U 4:0:D/D 6:3:U!'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'CP-03',
+    title: 'Doc & Clarence Chord-Melody Crosspicking',
+    subtitle: 'Weave singing melody notes inside C–F–G–Am shapes',
+    category: 'crosspicking',
+    tier: 2,
+    key: 'C',
+    capoNote: 'Open C (Capo 2 = D)',
+    paretoWhy:
+      'True flatpicking crosspicking isn’t just rolling chords—it’s hiding a vocal melody inside the roll. Training accent separation turns simple C shapes into concert-level solos.',
+    tags: ['chord-melody', 'key-of-c', 'accents', 'doc-watson'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'C-Position Melody Extraction',
+        durationSeconds: 120,
+        targetBpm: 112,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Play the accented (!) melody notes ~30% louder than the filler roll notes. Think of a fiddle singing on top while your other strings whisper harmony.',
+        focusGoal: 'Hear the moving melody line (C–D–E–D) clearly above the open G drone.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('C', '4:2:D! 3:0:U 2:1:D! 3:0:U 2:3:D! 3:0:U 1:0:D! 3:0:U'),
+          parseMeasure('C', '2:3:D! 3:0:U 2:1:D! 3:0:U 4:2:D! 3:0:U 4:0:D 4:2:U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'C–F Walking Bass Crosspick',
+        durationSeconds: 150,
+        targetBpm: 124,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Use your ring finger on the 3rd fret of D for the F chord so your index stays anchored on the B string 1st fret. Minimal left-hand motion saves stamina.',
+        focusGoal: 'Keep the shared index finger on B:1 locked cleanly during the C↔F switch.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('C', '5:3:D! 3:0:U 2:1:D 4:2:U 3:0:D 2:1:U 4:2:D 3:0:U'),
+          parseMeasure('F', '4:3:D! 3:2:U 2:1:D 4:3:U 3:2:D 2:1:U 4:3:D 3:0:U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'C–Am–F–G Classic Turnaround',
+        durationSeconds: 180,
+        targetBpm: 140,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Look ahead to the next chord shape on the final "&" of each measure. Your fretting hand should anticipate, never chase, the metronome click.',
+        focusGoal: 'Fluid dynamic separation across all four chords without clipping adjacent strings.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('C', '5:3:D! 4:2:U 3:0:D 2:1:U! 3:0:D 4:2:U 2:1:D 3:0:U'),
+          parseMeasure('Am', '5:0:D! 4:2:U 3:2:D 2:1:U! 3:2:D 4:2:U 2:1:D 3:2:U'),
+          parseMeasure('F', '4:3:D! 3:2:U 2:1:D 1:1:U! 2:1:D 3:2:U 4:3:D 3:2:U'),
+          parseMeasure('G', '6:3:D! 4:0:U 3:0:D 2:0:U! 3:0:D 4:0:U 2:3:D 3:0:U'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Wildwood-Style Crosspick Etude',
+        durationSeconds: 150,
+        targetBpm: 152,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Let your hammer-on snap sharply off the fret wire so it matches the volume of a picked stroke. Keep the swing hair straight—crisp bluegrass drive!',
+        focusGoal: 'Cohesive, musical 4-bar solo phrase with zero rushed eighth notes.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('C', '5:3:D! 4:0:U 4:2:H 3:0:D 2:1:U! 3:0:D 4:2:U 3:0:D'),
+          parseMeasure('F', '4:3:D! 3:0:U 3:2:H 2:1:D 1:0:U! 2:1:D 3:2:U 4:3:D'),
+          parseMeasure('C', '5:3:D! 4:2:U 3:0:D 2:3:U! 2:1:D 3:0:U 4:2:D 3:0:U'),
+          parseMeasure('G7', '6:3:D! 4:0:U 3:0:D 1:1:U! 2:0:D 3:0:U 5:3:D! .'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'CP-04',
+    title: 'High-Velocity Crosspicking Endurance',
+    subtitle: 'Sustained 3-against-4 roll chains at festival speed',
+    category: 'crosspicking',
+    tier: 4,
+    key: 'G',
+    capoNote: 'Open G (Capo 2 = A)',
+    paretoWhy:
+      'At 170+ BPM, inefficient crosspicking arcs collapse under tension. Training micro-arc endurance across 3-against-4 groupings forces total right-hand relaxation.',
+    tags: ['burner', '3-against-4', 'endurance', 'economy-option'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'Micro-Arc Relaxation Drill',
+        durationSeconds: 120,
+        targetBpm: 136,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Play at 60% volume right now. Your goal is zero forearm burn—keep the pick traveling in the smallest possible path between the D, G, and B strings.',
+        focusGoal: 'Effortless breathing and relaxed jaw/shoulders through repeated bars.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('G', '4:0:D/D! 3:0:U/D 2:0:D/U 4:0:U/D! 3:0:D/D 2:0:U/U 4:0:D/D! 3:0:U/U'),
+          parseMeasure('G', '2:0:D/U! 4:0:U/D 3:0:D/D 2:0:U/U! 4:0:D/D 3:0:U/U 2:0:D/U! 3:0:U/U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'Continuous 3-Note Cell Displacement',
+        durationSeconds: 150,
+        targetBpm: 152,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Count the bar in 4 while feeling the 3-note melody loop roll across the barline: (1-2-3)(1-2-3)(1-2) | (3)(1-2-3)(1-2-3)(1). Stay locked to the pendulum!',
+        focusGoal: 'Rock-solid quarter-note pulse even as the accented bass note shifts beats.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('G', '4:0:D/D! 3:0:U/D 2:0:D/U 4:0:U/D! 3:0:D/D 2:0:U/U 4:0:D/D! 3:0:U/U'),
+          parseMeasure('Em', '2:0:D/U 4:2:U/D! 3:0:D/D 2:0:U/U 4:2:D/D! 3:0:U/U 2:0:D/U 4:2:U/D!'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'G–Em–C–D Burner Chain',
+        durationSeconds: 180,
+        targetBpm: 172,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Stop gripping the pick with white knuckles. Pinch just hard enough that the pick won’t twist on the D string; loosen between accented strikes.',
+        focusGoal: 'Crisp note separation on every eighth note—zero blurring or rushed triples.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('G', '4:0:D/D! 3:0:U/D 2:0:D/U 4:0:U/D! 3:0:D/D 2:0:U/U 4:0:D/D! 3:0:U/U'),
+          parseMeasure('Em', '4:2:D/D! 3:0:U/D 2:0:D/U 4:2:U/D! 3:0:D/D 2:0:U/U 4:2:D/D! 3:0:U/U'),
+          parseMeasure('C', '4:2:D/D! 3:0:U/D 2:1:D/U 4:2:U/D! 3:0:D/D 2:1:U/U 4:2:D/D! 3:0:U/U'),
+          parseMeasure('D', '4:0:D/D! 3:2:U/D 2:3:D/U 4:0:U/D! 3:2:D/D 2:3:U/U 4:0:D/D! 3:2:U/U'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Festival-Tempo Crosspicking Solo',
+        durationSeconds: 150,
+        targetBpm: 184,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Ride the momentum of the 150° pendulum apexes. Think in 2-bar phrases instead of individual notes so your nervous system stays calm at 184 BPM.',
+        focusGoal: 'Complete the 4-bar cycle cleanly 4 times in a row without tightening up.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('G', '4:0:D/D! 3:0:U/D 1:3:D/U 2:0:U/U 3:0:D/D 4:0:U/D 2:0:D/U 3:0:U/U'),
+          parseMeasure('Em', '4:2:D/D! 3:0:U/D 1:0:D/U 2:0:U/U 3:0:D/D 4:2:U/D 2:0:D/U 3:0:U/U'),
+          parseMeasure('C', '5:3:D/D! 3:0:U/D 1:0:D/U 2:1:U/U 3:0:D/D 4:2:U/D 2:1:D/U 3:0:U/U'),
+          parseMeasure('D', '4:0:D/D! 3:2:U/D 1:2:D/U 2:3:U/U 3:2:D/D 4:0:U/D 6:3:D! .'),
+        ],
+      },
+    ],
+  },
+];

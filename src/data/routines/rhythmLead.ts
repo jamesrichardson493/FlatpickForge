@@ -1,0 +1,333 @@
+import type { Routine } from '../../types/practice';
+import { parseMeasure } from '../tabBuilder';
+
+export const RHYTHM_LEAD_ROUTINES: Routine[] = [
+  {
+    id: 'RL-01',
+    title: 'Boom-Chuck to Bass-Walk Precision',
+    subtitle: 'Build an unshakeable bluegrass rhythm engine',
+    category: 'rhythm-lead',
+    tier: 1,
+    key: 'G',
+    capoNote: 'Open G (Capo 2 = A)',
+    paretoWhy:
+      'You play rhythm 85% of the night in every band or jam. A booming, locked-in bass-walk groove makes you the first guitarist everyone wants in their circle.',
+    tags: ['boom-chuck', 'bass-walks', 'pocket', 'rhythm'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'Fat Boom-Chuck Pocket',
+        durationSeconds: 120,
+        targetBpm: 108,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Play the bass note decisively on beats 1 and 3, then brush ONLY the middle 3–4 strings briskly on beats 2 and 4. Keep the elbow loose like brushing dust off your shirt.',
+        focusGoal: 'Clear pitch separation between the deep bass note and crisp chord chop.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! . 4:0+3:0+2:0:D . 4:0:D! . 4:0+3:0+2:0:D .'),
+          parseMeasure('C', '5:3:D! . 4:2+3:0+2:1:D . 4:2:D! . 4:2+3:0+2:1:D .'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'Classic G → C → D Bass Walks',
+        durationSeconds: 150,
+        targetBpm: 122,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Make each walking note ring its full quarter-note value right into the next chord root—no choppy staccato gaps between steps.',
+        focusGoal: 'Seamless voice-leading straight into every Beat 1 downbeat.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! . 4:0+3:0+2:0:D . 6:3:D . 5:0:D 5:2:D'),
+          parseMeasure('C', '5:3:D! . 4:2+3:0+2:1:D . 5:3:D . 5:2:D 5:0:D'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'Alternating Bass & Walk Surge',
+        durationSeconds: 180,
+        targetBpm: 138,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'On the upbeat eighth notes before the chord change, use a crisp alternate upstroke to snap into the new root effortlessly.',
+        focusGoal: 'Rock-solid tempo lock without rushing the chord brush strokes.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! . 4:0+3:0+2:0:D . 4:0:D! . 5:0:D 5:2:U'),
+          parseMeasure('C', '5:3:D! . 4:2+3:0+2:1:D . 4:2:D! . 4:0:D 5:2:U'),
+          parseMeasure('D', '4:0:D! . 3:2+2:3+1:2:D . 5:0:D! . 4:0:D 4:2:U'),
+          parseMeasure('G', '6:3:D! . 4:0+3:0+2:0:D . 5:2:D! . 4:0+3:0+2:0:D .'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Full Song-Tempo Rhythm Track',
+        durationSeconds: 150,
+        targetBpm: 148,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Pretend you are the entire rhythm section: upright bass on 1 & 3, mandolin backbeat on 2 & 4. Own the pocket!',
+        focusGoal: 'Driving, danceable feel across all 4 bars with zero stray open strings.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! . 4:0+3:0+2:0:D 4:0+3:0+2:0:U 5:2:D! . 5:0:D 5:2:U'),
+          parseMeasure('C', '5:3:D! . 4:2+3:0+2:1:D 4:2+3:0+2:1:U 4:2:D! . 4:0:D 4:2:U'),
+          parseMeasure('D', '4:0:D! . 3:2+2:3+1:2:D 3:2+2:3+1:2:U 4:4:D! . 4:2:D 4:0:U'),
+          parseMeasure('G', '6:3:D! 5:0:U 5:2:D 4:0:U 6:3:D! . 4:0+3:0+2:0:D .'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'RL-02',
+    title: 'Fill-In Licks Between Strums',
+    subtitle: 'Drop crisp single-note licks cleanly inside boom-chuck',
+    category: 'rhythm-lead',
+    tier: 2,
+    key: 'G',
+    capoNote: 'Open G (Capo 2 = A)',
+    paretoWhy:
+      'Switching cleanly between wide rhythm strums and pinpoint single-note picking is the exact skill separating casual strummers from authentic bluegrass guitarists.',
+    tags: ['fill-licks', 'transition', 'rhythm-to-lead', 'pocket'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'Strum-to-Pick Target Reset',
+        durationSeconds: 120,
+        targetBpm: 114,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Right after brushing the chord on Beat 2, shrink your right-hand motion instantly down to 1-string width for the lick on Beat 3.',
+        focusGoal: 'Zero missed strings when jumping from a wide chord brush to a single note.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! . 4:0+3:0+2:0:D . 4:0:D 4:2:U 3:0:D 4:2:U'),
+          parseMeasure('G', '6:3:D! . 4:0+3:0+2:0:D . 5:0:D 5:2:U 4:0:D 4:2:U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'C-Chord Answer Licks',
+        durationSeconds: 150,
+        targetBpm: 128,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Match the volume of the single-note answer lick to the bass note—don’t whisper the lick after a booming chord strum.',
+        focusGoal: 'Confident tonal balance between chord rhythm and melodic fill.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('C', '5:3:D! . 4:2+3:0+2:1:D . 3:0:D 2:1:U 3:0:D 4:2:U'),
+          parseMeasure('G', '6:3:D! . 4:0+3:0+2:0:D . 4:2:D 4:0:U 5:2:D 5:0:U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: '4-Bar Call & Response Groove',
+        durationSeconds: 180,
+        targetBpm: 144,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Stay anchored on the steady quarter-note pendulum—never speed up on the 2-beat single-note fills.',
+        focusGoal: 'Instant gear shift between boom-chuck pocket and sharp 8th-note bursts.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! . 4:0+3:0+2:0:D . 3:0:D 3:2:U 2:0:D 3:0:U'),
+          parseMeasure('C', '5:3:D! . 4:2+3:0+2:1:D . 2:1:D 2:0:U 3:2:D 3:0:U'),
+          parseMeasure('D', '4:0:D! . 3:2+2:3+1:2:D . 3:2:D 2:3:U 1:2:D 2:3:U'),
+          parseMeasure('G', '6:3:D! . 4:0+3:0+2:0:D . 5:0:D 5:2:H 4:0:D 3:0:U'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Vocal-Backup Fill Masterloop',
+        durationSeconds: 150,
+        targetBpm: 154,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Leave intentional breathing room—imagine a singer pausing at the end of a lyric line right when your fill answers back.',
+        focusGoal: 'Seamless, tasteful interplay between supportive rhythm and melodic flair.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! . 4:0+3:0+2:0:D . 4:0:D! . 4:0+3:0+2:0:D .'),
+          parseMeasure('C', '5:3:D! 4:0:U 4:2:H 3:0:D 2:1:U 3:0:D 4:2:U 4:0:D'),
+          parseMeasure('D', '4:0:D! . 3:2+2:3+1:2:D . 4:0:D 4:2:U 4:4:D 4:0:U'),
+          parseMeasure('G', '6:3:D! 5:0:U 5:2:D 4:0:U 3:0:D! . 6:3:D! .'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'RL-03',
+    title: 'Crosspicking Rhythm Backup',
+    subtitle: 'Shimmering acoustic accompaniment for ballads & waltz-feel jams',
+    category: 'rhythm-lead',
+    tier: 3,
+    key: 'C',
+    capoNote: 'Open C (Capo 2 = D)',
+    paretoWhy:
+      'When two guitars are in a jam, one boom-chucks while the other crosspicks rhythm. Mastering crosspicked backup doubles your value in every acoustic ensemble.',
+    tags: ['backup', 'crosspicking', 'economy-option', 'key-of-c'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'Warm C-Chord Rolling Bed',
+        durationSeconds: 120,
+        targetBpm: 118,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Pick slightly closer to the soundhole than usual for warm, harp-like midrange sustain. Keep every note breathing into the next.',
+        focusGoal: 'Velvet tone balance across the A, D, G, and B strings.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('C', '5:3:D/D! 4:2:U/D 3:0:D/D 2:1:U/U 4:2:D/D 3:0:U/D 2:1:D/U 3:0:U/U'),
+          parseMeasure('C', '5:3:D/D! 4:2:U/D 3:0:D/D 2:1:U/U 4:2:D/D 3:0:U/D 2:1:D/U 3:0:U/U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'C–Am–F Bass-Driven Rolls',
+        durationSeconds: 150,
+        targetBpm: 132,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Move your thumb and fretting fingertips cleanly as a unit during C→Am→F. Notice how only one finger moves between C and Am!',
+        focusGoal: 'Unbroken ringing harmony across all chord boundaries.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('C', '5:3:D/D! 3:0:U/D 2:1:D/U 4:2:U/D 3:0:D/D 2:1:U/U 4:2:D/D 3:0:U/U'),
+          parseMeasure('Am', '5:0:D/D! 3:2:U/D 2:1:D/U 4:2:U/D 3:2:D/D 2:1:U/U 4:2:D/D 3:2:U/U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'C–F–G–C Rolling Drive',
+        durationSeconds: 180,
+        targetBpm: 148,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Let your wrist stay feather-light. Even at 148 BPM, backup crosspicking should feel effortless and hypnotic—never frantic.',
+        focusGoal: 'Perfectly even dynamic bed with subtle root motion on Beat 1.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('C', '5:3:D/D! 4:2:U/D 3:0:D/D 2:1:U/U 3:0:D/D 4:2:U/U 2:1:D/U 3:0:U/U'),
+          parseMeasure('F', '4:3:D/D! 3:2:U/D 2:1:D/U 1:1:U/U 2:1:D/D 3:2:U/U 4:3:D/D 3:2:U/U'),
+          parseMeasure('G', '6:3:D/D! 4:0:U/D 3:0:D/D 2:0:U/U 3:0:D/D 4:0:U/U 2:3:D/U 3:0:U/U'),
+          parseMeasure('C', '5:3:D/D! 4:2:U/D 3:0:D/D 2:1:U/U 4:2:D/D 3:0:U/D 5:3:D! .'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Dynamic Church-Style Backup Suite',
+        durationSeconds: 150,
+        targetBpm: 158,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Add subtle crescendos across the G chord measure into the C resolution—pure studio-grade acoustic accompaniment.',
+        focusGoal: 'Lush, flowing texture that stays strictly locked to the metronome.',
+        supportsEconomyPicking: true,
+        measures: [
+          parseMeasure('C', '5:3:D/D! 3:0:U/D 2:1:D/U 1:0:U/U 2:1:D/U 3:0:U/U 4:2:D/D 3:0:U/U'),
+          parseMeasure('Am', '5:0:D/D! 3:2:U/D 2:1:D/U 1:0:U/U 2:1:D/U 3:2:U/U 4:2:D/D 3:2:U/U'),
+          parseMeasure('F', '4:3:D/D! 3:2:U/D 2:1:D/U 1:0:U/U 2:1:D/U 3:2:U/U 4:3:D/D 3:2:U/U'),
+          parseMeasure('G', '6:3:D/D! 4:0:U/D 3:0:D/D 2:0:U/U 1:3:D/U 2:0:U/U 3:0:D/D 5:3:U!'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'RL-04',
+    title: 'Dynamic Kickoffs & Tag Endings',
+    subtitle: 'Open every tune decisively and nail high-speed bluegrass tags',
+    category: 'rhythm-lead',
+    tier: 4,
+    key: 'G',
+    capoNote: 'Open G (Capo 2 = A)',
+    paretoWhy:
+      'First and last impressions define how great a break sounds. Nailing bold kickoffs and razor-tight "Shave and a Haircut" tags sets the band’s energy.',
+    tags: ['kickoffs', 'tag-endings', 'taters', 'performance'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'Classic "Potatoes" Kickoff Pulse',
+        durationSeconds: 120,
+        targetBpm: 132,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Lock into the driving quarter-note pulse immediately on the first upbeat—your band reads the exact tempo and energy of the song from your opening 2 bars.',
+        focusGoal: 'Unmistakable rhythmic clarity and authoritative attack.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3+4:0+3:0:D! . 3:0:D 2:0:U 6:3+4:0+3:0:D! . 3:0:D 2:0:U'),
+          parseMeasure('G', '5:0:D 5:2:H 4:0:D 3:0:U 2:0:D! 3:0:U 6:3:D! .'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: '2-Bar Pickup Break Entry',
+        durationSeconds: 150,
+        targetBpm: 150,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Breathe cleanly on the opening rest! Launch the pickup notes like firing an arrow directly at Beat 1 of the second bar.',
+        focusGoal: 'Pinpoint precision entering mid-measure without rushing.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '~ ~ ~ ~ 6:3:D 5:0:U 5:2:D 4:0:U'),
+          parseMeasure('G', '3:0:D! 3:2:U 2:0:D 2:3:U 1:3:D! 1:0:U 2:3:D 2:0:U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'High-Speed Bluegrass Tag Runs',
+        durationSeconds: 180,
+        targetBpm: 168,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'On the final "two bits" hits, mute cleanly right after the G chord blossoms so the ending snaps shut with studio precision.',
+        focusGoal: 'Razor-sharp syncopation across the D7→G classic bluegrass ending.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '3:0:D! 2:0:U 2:3:D 1:0:U 1:3:D! 1:0:U 2:3:D 2:0:U'),
+          parseMeasure('C', '2:1:D! 2:0:U 3:2:D 3:0:U 4:2:D 4:0:U 5:3:D 5:2:U'),
+          parseMeasure('D', '4:0:D! 4:2:U 4:0:D 5:2:U 5:0:D! ~ ~ ~'),
+          parseMeasure('G', '~ ~ 5:2:D! 4:0:U 6:3:D! . ~ ~'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Festival Opener → Closer Showcase',
+        durationSeconds: 150,
+        targetBpm: 180,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Play every single bar at performance posture—chest open, shoulders dropped, pick gliding cleanly from kickoff to final punch.',
+        focusGoal: 'Execute the full 4-bar showcase with fearless tempo discipline.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '~ ~ 6:3:D 5:0:U 5:2:D 4:0:U 4:2:D 3:0:U'),
+          parseMeasure('G', '2:0:D! 2:3:U 1:0:D 1:3:U 1:0:D 2:3:U 2:0:D 3:0:U'),
+          parseMeasure('D', '4:0:D! 3:2:U 2:3:D 1:2:U 2:3:D 3:2:U 4:0:D! ~'),
+          parseMeasure('G', '~ ~ 4:0+3:0+2:0:D! ~ 6:3+4:0+3:0:D! . ~ ~'),
+        ],
+      },
+    ],
+  },
+];

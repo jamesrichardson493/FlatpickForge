@@ -1,0 +1,333 @@
+import type { Routine } from '../../types/practice';
+import { parseMeasure } from '../tabBuilder';
+
+export const FLATPICKING_ROUTINES: Routine[] = [
+  {
+    id: 'FP-01',
+    title: 'Pareto Speed Bursts (G Major & Pentatonic)',
+    subtitle: 'Alternate crisp speed sprints with relaxed recovery beats',
+    category: 'flatpicking',
+    tier: 1,
+    key: 'G',
+    capoNote: 'Open G (Capo 2 = A)',
+    paretoWhy:
+      'Speed bursts teach your brain what fast, relaxed picking feels like without letting fatigue build. It is the single highest-ROI speed-building protocol in flatpicking.',
+    tags: ['speed-bursts', 'g-major', 'pentatonic', 'pareto-core'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'Clean Open-G Pentatonic Pulse',
+        durationSeconds: 120,
+        targetBpm: 110,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Play every fretted note right behind the fret wire with curved fingers. Keep unused fingers hovering 5 mm above the fretboard.',
+        focusGoal: 'Zero fret buzz and rock-solid strict D-U alternation.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! . 5:0:D 5:2:U 4:0:D! . 4:2:D 3:0:U'),
+          parseMeasure('G', '3:2:D! . 2:0:D 2:3:U 1:0:D 1:3:U 1:0:D 2:3:U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: '4-Note Sprint + Recovery',
+        durationSeconds: 150,
+        targetBpm: 126,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Think of each 4-note burst as a single word spoken cleanly, then instantly release hand tension on the held quarter note.',
+        focusGoal: 'Sharp start and crisp stop on each burst with exact landing on Beat 1 & Beat 3.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! 5:0:U 5:2:D 4:0:U 4:2:D! . ~ ~'),
+          parseMeasure('G', '4:2:D! 3:0:U 3:2:D 2:0:U 2:3:D! . ~ ~'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'Full 8-Note Ascent / Descent Burst',
+        durationSeconds: 180,
+        targetBpm: 148,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'During the 1-bar rest/hold measure, completely unclench your picking fingers. You are training explosive launch AND instant recovery.',
+        focusGoal: 'Every eighth note evenly spaced across the string crossings at peak tempo.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! 5:0:U 5:2:D 4:0:U 4:2:D 3:0:U 3:2:D 2:0:U'),
+          parseMeasure('G', '2:3:D! . ~ ~ 1:3:D! 1:0:U 2:3:D 2:0:U'),
+          parseMeasure('G', '3:2:D! 3:0:U 4:2:D 4:0:U 5:2:D 5:0:U 6:3:D! .'),
+          parseMeasure('G', '~ ~ ~ ~ 4:0:D 4:2:U 3:0:D 3:2:U'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Connected G-Scale Drive Line',
+        durationSeconds: 150,
+        targetBpm: 156,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Keep your pick depth shallow—just the bevel gliding over the strings. Listen for consistent attack brightness across wound and plain strings.',
+        focusGoal: 'Continuous musical flow across all 4 bars hitting the G root dead-on.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! 5:0:U 5:2:D 4:0:U 4:2:D 3:0:U 3:2:D 2:0:U'),
+          parseMeasure('G', '2:3:D! 1:0:U 1:3:D 1:0:U 2:3:D 2:0:U 3:2:D 3:0:U'),
+          parseMeasure('C', '5:3:D! 4:2:U 4:0:D 4:2:U 3:0:D 2:1:U 3:0:D 4:2:U'),
+          parseMeasure('D', '4:0:D! 3:2:U 3:0:D 4:4:U 4:2:D 4:0:U 6:3:D! .'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'FP-02',
+    title: 'Upstroke String-Crossing (USX) Mechanics',
+    subtitle: 'Eliminate pick-slanting traps on adjacent string changes',
+    category: 'flatpicking',
+    tier: 2,
+    key: 'G',
+    capoNote: 'Open G',
+    paretoWhy:
+      'Most intermediate plateaus aren’t left-hand speed issues—they’re right-hand string traps. Isolating inside/outside crosses removes the mechanical speed ceiling.',
+    tags: ['usx', 'string-crossing', 'pick-slanting', 'mechanics'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'Two-String Adjacent Escape Drill',
+        durationSeconds: 120,
+        targetBpm: 116,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Notice how a slight downward pick slant lets upstrokes escape freely above the strings. Keep every downstroke resting lightly toward the next string down.',
+        focusGoal: 'Zero "clack" or string hang-ups crossing between the G and B strings.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '3:0:D! 3:2:U 2:0:D 2:3:U 3:0:D! 3:2:U 2:0:D 2:3:U'),
+          parseMeasure('G', '2:3:D! 2:0:U 3:2:D 3:0:U 2:3:D! 2:0:U 3:2:D 3:0:U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'Inside vs Outside Picking Pairs',
+        durationSeconds: 150,
+        targetBpm: 132,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Watch your pick path from above: on inside crossings, move cleanly between the two strings without clipping either. Stay ultra-compact.',
+        focusGoal: 'Identical smoothness whether starting on a Downstroke or an Upstroke.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '4:0:D! 3:0:U 4:2:D 3:0:U 4:4:D 3:0:U 4:2:D 3:0:U'),
+          parseMeasure('G', '3:0:D! 2:0:U 3:2:D 2:0:U 3:4:D 2:0:U 3:2:D 2:0:U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'Cross-String Pedal Accelerations',
+        durationSeconds: 180,
+        targetBpm: 150,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Let the left hand stay nearly still while the right hand handles the fast D↔G and G↔B weave. Relax your thumb joint on the upstrokes.',
+        focusGoal: 'Crystal-clear open pedal note between every fretted scale degree.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '4:0:D! 3:0:U 4:2:D 3:0:U 4:4:D 3:0:U 4:5:D 3:0:U'),
+          parseMeasure('G', '3:0:D! 2:0:U 3:2:D 2:0:U 3:4:D 2:0:U 3:5:D 2:0:U'),
+          parseMeasure('G', '2:0:D! 1:0:U 2:1:D 1:0:U 2:3:D 1:0:U 2:5:D 1:0:U'),
+          parseMeasure('G', '1:3:D! 2:0:U 1:2:D 2:0:U 1:0:D 2:3:U 3:0:D! .'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Bluegrass String-Crossing Cascade',
+        durationSeconds: 150,
+        targetBpm: 160,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Keep your accents steady on beats 1 and 3—your audience hears the groove of those anchor tones while the crossings create pure speed illusion.',
+        focusGoal: 'Effortless glide across 3 adjacent strings with zero rhythmic drag.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '1:3:D! 2:0:U 1:2:D 2:0:U 1:0:D 2:3:U 2:0:D 3:0:U'),
+          parseMeasure('C', '2:1:D! 3:0:U 2:0:D 3:0:U 3:2:D 4:2:U 3:0:D 4:2:U'),
+          parseMeasure('D', '3:2:D! 2:3:U 1:2:D 1:0:U 2:3:D 3:2:U 4:0:D 4:2:U'),
+          parseMeasure('G', '4:4:D! 3:0:U 4:2:D 4:0:U 5:2:D 5:0:U 6:3:D! .'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'FP-03',
+    title: 'Fiddle-Tune Scale Sequences in G & D',
+    subtitle: '3-note and 4-note cascading patterns used in classic breaks',
+    category: 'flatpicking',
+    tier: 3,
+    key: 'D',
+    capoNote: 'Open D (works great with Drop D too)',
+    paretoWhy:
+      'Memorized scale runs sound stiff; 3- and 4-note sequences are the exact building blocks of Tony Rice, Doc Watson, and Bryan Sutton fiddle-tune breaks.',
+    tags: ['sequences', 'fiddle-lines', 'key-of-d', 'cascades'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'D Major 3-Note Ascending Ladders',
+        durationSeconds: 120,
+        targetBpm: 130,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Group notes mentally in threes inside the steady 4/4 grid: 1-2-3 | 2-3-4 | 3-4-5. This locks left-hand finger sequencing to your pick.',
+        focusGoal: 'Crisp, even pick weight across all three notes of every cell.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('D', '4:0:D! 4:2:U 4:4:D 4:2:U 4:4:D 3:0:U 4:4:D 3:0:U'),
+          parseMeasure('D', '3:2:D! 3:0:U 3:2:D 2:0:U 3:2:D 2:0:U 2:2:D 2:3:U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: '4-Note Fiddle Descending Cascades',
+        durationSeconds: 150,
+        targetBpm: 146,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Pre-plant lower fingers on descending 4-note runs whenever possible so your index finger is already seated when the higher finger lifts.',
+        focusGoal: 'Smooth, connected legato feel with crisp pick articulation.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('D', '1:2:D! 1:0:U 2:3:D 2:2:U 1:0:D! 2:3:U 2:2:D 2:0:U'),
+          parseMeasure('A', '2:3:D! 2:2:U 2:0:D 3:2:U 2:2:D! 2:0:U 3:2:D 3:0:U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'High-Velocity G & D Cascade Sprint',
+        durationSeconds: 180,
+        targetBpm: 166,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Commit to strict D-U alternation across the entire bar. Avoid lifting your fretting pinky high off the board on the 4th-fret F# notes.',
+        focusGoal: 'Zero trailing left-hand lag at 166+ BPM on the D and G string crossings.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('D', '4:0:D! 4:2:U 4:4:D 3:0:U 4:2:D 4:4:U 3:0:D 3:2:U'),
+          parseMeasure('D', '4:4:D! 3:0:U 3:2:D 2:0:U 3:0:D 3:2:U 2:0:D 2:2:U'),
+          parseMeasure('G', '2:3:D! 2:2:U 2:0:D 3:2:U 2:0:D 3:2:U 3:0:D 4:4:U'),
+          parseMeasure('A', '3:2:D! 3:0:U 4:4:D 4:2:U 4:4:D 4:2:U 4:0:D! .'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: 'Classic D–G–A–D Sequence Break',
+        durationSeconds: 150,
+        targetBpm: 176,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Hear the chord tones pop on Beat 1 of every bar (D, G, A, D). Let the sequences launch cleanly out of one chord and resolve into the next.',
+        focusGoal: 'Fluid bluegrass phrasing—clean, punchy, and forward-leaning.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('D', '1:2:D! 1:0:U 2:3:D 1:0:U 2:3:D 2:2:U 2:0:D 3:2:U'),
+          parseMeasure('G', '2:3:D! 2:0:U 3:0:D 2:0:U 3:0:D 3:2:U 3:0:D 4:4:U'),
+          parseMeasure('A', '4:2:D! 4:0:U 4:2:D 4:4:U 3:0:D 3:2:U 2:2:D 2:3:U'),
+          parseMeasure('D', '1:2:D! 1:0:U 2:3:D 2:0:U 3:2:D 4:4:U 4:0:D! .'),
+        ],
+      },
+    ],
+  },
+  {
+    id: 'FP-04',
+    title: '200 BPM Bluegrass Burner Conditioning',
+    subtitle: 'Open-string release valves and ultra-low-motion drive',
+    category: 'flatpicking',
+    tier: 4,
+    key: 'G',
+    capoNote: 'Open G (Capo 2 = A)',
+    paretoWhy:
+      'Flatpicking at 190–210 BPM relies on strategic open strings as "release valves" that reset your left hand while maintaining relentless eighth-note fire.',
+    tags: ['burner', '200-bpm', 'open-strings', 'stamina'],
+    stages: [
+      {
+        stageNumber: 1,
+        phaseLabel: 'Ignition & Tone',
+        title: 'Low-Motion G-Position Engine',
+        durationSeconds: 120,
+        targetBpm: 152,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Shrink EVERYTHING: pick swing under 1 cm, fret finger lift under 4 mm. Speed is the absence of wasted distance, not harder pushing.',
+        focusGoal: 'Effortless wrist pendulum matching the 150° visual sweep.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '3:0:D! 3:2:U 3:0:D 4:2:U 4:0:D 4:2:U 3:0:D 4:2:U'),
+          parseMeasure('G', '3:0:D! 2:0:U 2:3:D 2:0:U 3:2:D 3:0:U 4:2:D 4:0:U'),
+        ],
+      },
+      {
+        stageNumber: 2,
+        phaseLabel: 'Core Mechanics',
+        title: 'Open-String Pivot Bursts',
+        durationSeconds: 150,
+        targetBpm: 170,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Every open B, G, or e string gives your left hand 150 ms to teleport cleanly to the next position. Use those gaps consciously to breathe.',
+        focusGoal: 'Zero sloppy string noise during rapid high-to-low position jumps.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '1:3:D! 1:0:U 2:3:D 2:0:U 1:0:D 2:3:U 2:0:D 3:0:U'),
+          parseMeasure('G', '2:0:D! 3:2:U 3:0:D 4:2:U 3:0:D 4:2:U 4:0:D 5:2:U'),
+        ],
+      },
+      {
+        stageNumber: 3,
+        phaseLabel: 'Speed Push',
+        title: 'Relentless Burner Drive (192 BPM)',
+        durationSeconds: 180,
+        targetBpm: 192,
+        suggestedAutoRamp: true,
+        paretoCue:
+          'Switch your focus from individual notes to the beat-1 pulse. Your hand already knows the mechanics—let autopilot take over and ride the groove.',
+        focusGoal: 'Consistent eighth-note spacing with zero rushing on open strings.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '6:3:D! 5:0:U 5:2:D 4:0:U 3:0:D 4:2:U 4:0:D 5:2:U'),
+          parseMeasure('G', '4:0:D! 3:0:U 2:0:D 3:2:U 3:0:D 4:2:U 3:0:D 2:0:U'),
+          parseMeasure('C', '5:3:D! 4:2:U 4:0:D 5:3:U 4:2:D 3:0:U 2:1:D 3:0:U'),
+          parseMeasure('D', '4:0:D! 3:2:U 2:3:D 2:0:U 3:2:D 4:4:U 4:2:D 4:0:U'),
+        ],
+      },
+      {
+        stageNumber: 4,
+        phaseLabel: 'Musical Integration',
+        title: '204 BPM Bluegrass Closer Etude',
+        durationSeconds: 150,
+        targetBpm: 204,
+        suggestedAutoRamp: false,
+        paretoCue:
+          'Dial down 20% in volume if you start to tense up—controlled tone at 204 BPM beats loud slop every single night on stage.',
+        focusGoal: 'Hit the final G-run turnaround cleanly and land on Beat 1 like a freight train.',
+        supportsEconomyPicking: false,
+        measures: [
+          parseMeasure('G', '1:3:D! 1:0:U 2:3:D 2:0:U 3:2:D 3:0:U 4:2:D 4:0:U'),
+          parseMeasure('C', '5:3:D! 4:2:U 3:0:D 2:1:U 2:0:D 3:0:U 4:2:D 4:0:U'),
+          parseMeasure('D', '4:0:D! 3:2:U 2:3:D 1:2:U 1:0:D 2:3:U 3:2:D 4:0:U'),
+          parseMeasure('G', '5:0:D! 5:1:H 5:2:D 4:0:U 3:0:D 4:2:U 6:3:D! .'),
+        ],
+      },
+    ],
+  },
+];
