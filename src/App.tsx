@@ -1,54 +1,76 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { BarChart3, Flame, Gauge, Library, Music2 } from 'lucide-react';
-import type { PracticeSessionLog, UserPreferences, UserProgress } from './types/practice';
-import { ALL_ROUTINES, getRoutineById } from './data/routines';
+import type { AppView, FlatpickLesson, UserPreferences, UserProgress } from './types/practice';
+import { PracticeAudioEngine } from './audio/PracticeAudioEngine';
 import {
-  computeStreakDays,
-  getParetoRecommendation,
+  ALL_LESSONS,
+  getLessonById,
+  getNextLesson,
+  getPrevLesson,
+  pickNextLesson,
+} from './data/routines';
+import {
   loadProgress,
-  recordSession,
+  recordLessonSession,
   saveProgress,
-  toggleFavorite,
+  toggleFavoriteLesson,
+  toggleLessonCompleted,
+  updateLessonPersonalBest,
 } from './utils/storage';
-import { RoutineLibrary } from './components/RoutineLibrary';
+import { LessonLibrary } from './components/LessonLibrary';
 import { PracticeStudio } from './components/PracticeStudio';
 import { StandaloneMetronome } from './components/StandaloneMetronome';
 import { ProgressView } from './components/ProgressView';
 
-type AppView = 'library' | 'studio' | 'metronome' | 'progress';
-
 export default function App() {
+  const engineRef = useRef<PracticeAudioEngine | null>(null);
+  if (!engineRef.current) {
+    engineRef.current = new PracticeAudioEngine();
+  }
+  const engine = engineRef.current;
+
   const [progress, setProgress] = useState<UserProgress>(() => loadProgress());
   const [activeView, setActiveView] = useState<AppView>('library');
-  const [activeRoutineId, setActiveRoutineId] = useState<string>(ALL_ROUTINES[0].id);
+  const [activeLesson, setActiveLesson] = useState<FlatpickLesson>(() =>
+    pickNextLesson(loadProgress())
+  );
 
   useEffect(() => {
     saveProgress(progress);
   }, [progress]);
 
-  const activeRoutine = useMemo(
-    () => getRoutineById(activeRoutineId) ?? ALL_ROUTINES[0],
-    [activeRoutineId]
+  useEffect(() => {
+    return () => {
+      engine.dispose();
+    };
+  }, [engine]);
+
+  const handleSelectLesson = useCallback(
+    (lesson: FlatpickLesson) => {
+      engine.stop();
+      setActiveLesson(lesson);
+      setActiveView('studio');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [engine]
   );
 
-  const nextRecommendation = useMemo(
-    () => getParetoRecommendation(ALL_ROUTINES, progress).routine,
-    [progress]
+  const handleSwitchView = useCallback(
+    (nextView: AppView) => {
+      if (nextView === activeView) return;
+      engine.stop();
+      setActiveView(nextView);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    },
+    [activeView, engine]
   );
 
-  const streakDays = useMemo(
-    () => computeStreakDays(progress.sessions),
-    [progress.sessions]
-  );
-
-  const handleStartRoutine = useCallback((routineId: string) => {
-    setActiveRoutineId(routineId);
-    setActiveView('studio');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+  const handleToggleCompleted = useCallback((lessonId: string) => {
+    setProgress((prev) => toggleLessonCompleted(prev, lessonId));
   }, []);
 
-  const handleToggleFavorite = useCallback((routineId: string) => {
-    setProgress((prev) => toggleFavorite(prev, routineId));
+  const handleToggleFavorite = useCallback((lessonId: string) => {
+    setProgress((prev) => toggleFavoriteLesson(prev, lessonId));
   }, []);
 
   const handleUpdatePreferences = useCallback((patch: Partial<UserPreferences>) => {
@@ -58,12 +80,37 @@ export default function App() {
     }));
   }, []);
 
-  const handleSessionComplete = useCallback((log: PracticeSessionLog) => {
-    setProgress((prev) => recordSession(prev, log));
-  }, []);
+  const handleSavePb = useCallback(
+    (bpm: number) => {
+      setProgress((prev) => updateLessonPersonalBest(prev, activeLesson.id, bpm));
+    },
+    [activeLesson.id]
+  );
+
+  const handleLogSession = useCallback(
+    (params: { durationSec: number; maxBpm: number; markCompleted: boolean }) => {
+      setProgress((prev) =>
+        recordLessonSession(prev, {
+          lessonId: activeLesson.id,
+          durationSec: params.durationSec,
+          maxBpm: params.maxBpm,
+          markCompleted: params.markCompleted,
+        })
+      );
+    },
+    [activeLesson.id]
+  );
+
+  const prevLesson = useMemo(() => getPrevLesson(activeLesson.id), [activeLesson.id]);
+  const nextLesson = useMemo(() => getNextLesson(activeLesson.id), [activeLesson.id]);
+
+  const completedCount = useMemo(() => {
+    const valid = new Set(progress.completedLessonIds);
+    return ALL_LESSONS.filter((l) => valid.has(l.id)).length;
+  }, [progress.completedLessonIds]);
 
   const navItems: { id: AppView; label: string; icon: React.ReactNode }[] = [
-    { id: 'library', label: 'Routines (24)', icon: <Library className="h-4 w-4" /> },
+    { id: 'library', label: `${ALL_LESSONS.length} Lessons`, icon: <Library className="h-4 w-4" /> },
     { id: 'studio', label: 'Practice Studio', icon: <Music2 className="h-4 w-4" /> },
     { id: 'metronome', label: '150° Metronome', icon: <Gauge className="h-4 w-4" /> },
     { id: 'progress', label: 'Progress', icon: <BarChart3 className="h-4 w-4" /> },
@@ -76,7 +123,8 @@ export default function App() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
           {/* Brand */}
           <button
-            onClick={() => setActiveView('library')}
+            type="button"
+            onClick={() => handleSwitchView('library')}
             className="flex items-center gap-2.5 text-left"
           >
             <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-amber-500/40 bg-gradient-to-br from-amber-500/25 to-orange-900/30 shadow-inner">
@@ -102,7 +150,7 @@ export default function App() {
                 Flatpick Forge
               </div>
               <div className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.14em] text-amber-400/80">
-                10-Min Bluegrass Engine
+                Single-Lesson Bluegrass
               </div>
             </div>
           </button>
@@ -114,7 +162,8 @@ export default function App() {
               return (
                 <button
                   key={item.id}
-                  onClick={() => setActiveView(item.id)}
+                  type="button"
+                  onClick={() => handleSwitchView(item.id)}
                   className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                     active
                       ? 'bg-amber-500/20 text-amber-200 shadow-sm'
@@ -128,13 +177,19 @@ export default function App() {
             })}
           </nav>
 
-          {/* Streak indicator */}
-          <div className="hidden items-center gap-2 md:flex">
-            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#2d241e] bg-[#181310] px-3 py-1 font-mono text-xs font-semibold text-[#d6c5b0]">
+          {/* Mastered count & streak indicator */}
+          <div className="hidden items-center gap-2 font-mono text-xs md:flex">
+            <span className="rounded-full border border-[#2d241e] bg-[#181310] px-3 py-1 font-semibold text-[#c8b9a6] tabular-nums">
+              <span className="font-bold text-emerald-300">{completedCount}</span>/
+              {ALL_LESSONS.length} Mastered
+            </span>
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-[#2d241e] bg-[#181310] px-3 py-1 font-semibold text-[#d6c5b0] tabular-nums">
               <Flame
-                className={`h-3.5 w-3.5 ${streakDays > 0 ? 'text-orange-400' : 'text-[#6e5f52]'}`}
+                className={`h-3.5 w-3.5 ${
+                  progress.streakDays > 0 ? 'text-orange-400' : 'text-[#6e5f52]'
+                }`}
               />
-              <span>{streakDays}d streak</span>
+              <span>{progress.streakDays}d streak</span>
             </div>
           </div>
         </div>
@@ -143,31 +198,38 @@ export default function App() {
       {/* Main content container */}
       <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
         {activeView === 'library' && (
-          <RoutineLibrary
-            routines={ALL_ROUTINES}
+          <LessonLibrary
             progress={progress}
-            onStartRoutine={handleStartRoutine}
+            onSelectLesson={handleSelectLesson}
+            onToggleCompleted={handleToggleCompleted}
             onToggleFavorite={handleToggleFavorite}
           />
         )}
 
         {activeView === 'studio' && (
           <PracticeStudio
-            routine={activeRoutine}
+            engine={engine}
+            lesson={activeLesson}
+            totalLessonCount={ALL_LESSONS.length}
+            isCompleted={progress.completedLessonIds.includes(activeLesson.id)}
+            isFavorite={progress.favoriteLessonIds.includes(activeLesson.id)}
+            personalBestBpm={progress.personalBests[activeLesson.id]}
+            prevLesson={prevLesson}
+            nextLesson={nextLesson}
             preferences={progress.preferences}
-            personalBest={progress.personalBests[activeRoutine.id]}
-            nextRecommendedRoutine={
-              nextRecommendation.id !== activeRoutine.id ? nextRecommendation : undefined
-            }
             onUpdatePreferences={handleUpdatePreferences}
-            onSessionComplete={handleSessionComplete}
-            onBackToLibrary={() => setActiveView('library')}
-            onLaunchRoutine={handleStartRoutine}
+            onBack={() => handleSwitchView('library')}
+            onSelectLesson={handleSelectLesson}
+            onToggleCompleted={() => handleToggleCompleted(activeLesson.id)}
+            onToggleFavorite={() => handleToggleFavorite(activeLesson.id)}
+            onSavePersonalBest={handleSavePb}
+            onLogSession={handleLogSession}
           />
         )}
 
         {activeView === 'metronome' && (
           <StandaloneMetronome
+            engine={engine}
             defaultSound={progress.preferences.metronomeSound}
             defaultEighthTick={progress.preferences.showEighthSubdivision}
             defaultVolume={progress.preferences.metronomeVolume}
@@ -181,10 +243,12 @@ export default function App() {
 
         {activeView === 'progress' && (
           <ProgressView
-            routines={ALL_ROUTINES}
             progress={progress}
-            onStartRoutine={handleStartRoutine}
             onImportProgress={(imported) => setProgress(imported)}
+            onSelectLessonId={(id) => {
+              const found = getLessonById(id);
+              if (found) handleSelectLesson(found);
+            }}
           />
         )}
       </main>

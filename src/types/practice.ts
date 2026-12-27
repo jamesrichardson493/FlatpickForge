@@ -58,6 +58,9 @@ export interface RoutineStage {
   measures: Measure[];
 }
 
+/**
+ * Authoring/grouping container for a 4-part module series (24 series × 4 = 96 standalone lessons).
+ */
 export interface Routine {
   id: string;
   title: string;
@@ -71,17 +74,43 @@ export interface Routine {
   stages: [RoutineStage, RoutineStage, RoutineStage, RoutineStage];
 }
 
-export type SessionRating = 'clean' | 'mostly-clean' | 'needs-work';
+/**
+ * Standalone single-topic lesson — one focused screen, independently checkable as mastered.
+ */
+export interface FlatpickLesson {
+  id: string; // e.g. 'CP-01-S1'
+  lessonNumber: number; // 1..96
+  moduleId: string; // e.g. 'CP-01'
+  moduleTitle: string;
+  moduleSubtitle: string;
+  partNumber: 1 | 2 | 3 | 4;
+  phaseLabel: StagePhaseLabel;
+  category: RoutineCategory;
+  tier: DifficultyTier;
+  difficulty: 1 | 2 | 3 | 4;
+  title: string;
+  keyCenter: string;
+  capoNote: string;
+  paretoWhy: string;
+  targetBpm: number;
+  recommendedDurationSec: number;
+  suggestedAutoRamp: boolean;
+  focusTag: string;
+  paretoCue: string;
+  focusGoal: string;
+  supportsEconomyPicking: boolean;
+  tags: string[];
+  measures: Measure[];
+}
 
-export interface PracticeSessionLog {
+export interface PracticeSessionRecord {
   id: string;
-  routineId: string;
-  completedAt: string;
-  durationSeconds: number;
-  peakBpm: number;
-  tempoOffset: number;
-  rating: SessionRating;
-  notes?: string;
+  lessonId: string;
+  dateIso: string; // YYYY-MM-DD
+  timestamp: number;
+  durationSec: number;
+  maxBpm: number;
+  completedFull: boolean;
 }
 
 export interface UserPreferences {
@@ -94,11 +123,17 @@ export interface UserPreferences {
 }
 
 export interface UserProgress {
-  sessions: PracticeSessionLog[];
   personalBests: Record<string, number>;
-  favorites: string[];
+  completedLessonIds: string[];
+  favoriteLessonIds: string[];
+  totalPracticeSec: number;
+  sessions: PracticeSessionRecord[];
+  streakDays: number;
+  lastPracticeDate: string | null;
   preferences: UserPreferences;
 }
+
+export type AppView = 'library' | 'studio' | 'metronome' | 'progress';
 
 export interface CategoryMeta {
   id: RoutineCategory;

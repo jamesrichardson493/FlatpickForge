@@ -1,109 +1,182 @@
 import { describe, expect, it } from 'vitest';
 import {
-  computeStreakDays,
+  computeUpdatedStreak,
   createEmptyProgress,
-  getParetoRecommendation,
-  recordSession,
+  DEFAULT_PREFERENCES,
+  exportProgressJson,
+  importProgressJson,
+  mergeProgress,
+  recordLessonSession,
+  toggleFavoriteLesson,
+  toggleLessonCompleted,
+  updateLessonPersonalBest,
 } from '../storage';
-import { ALL_ROUTINES } from '../../data/routines';
 
-describe('storage, streak, personal bests, and Pareto recommendation', () => {
-  it('updates Personal Best only on clean or mostly-clean sessions', () => {
+describe('single-lesson progress storage helpers', () => {
+  it('only raises personal best BPM per lesson', () => {
     let p = createEmptyProgress();
-    p = recordSession(p, {
-      id: '1',
-      routineId: 'CP-01',
-      completedAt: '2026-12-25T10:00:00Z',
-      durationSeconds: 600,
-      peakBpm: 140,
-      tempoOffset: 0,
-      rating: 'needs-work',
-    });
-    expect(p.personalBests['CP-01']).toBeUndefined();
+    p = updateLessonPersonalBest(p, 'CP-01-S1', 96);
+    expect(p.personalBests['CP-01-S1']).toBe(96);
 
-    p = recordSession(p, {
-      id: '2',
-      routineId: 'CP-01',
-      completedAt: '2026-12-25T11:00:00Z',
-      durationSeconds: 600,
-      peakBpm: 132,
-      tempoOffset: 0,
-      rating: 'clean',
-    });
-    expect(p.personalBests['CP-01']).toBe(132);
+    p = updateLessonPersonalBest(p, 'CP-01-S1', 88);
+    expect(p.personalBests['CP-01-S1']).toBe(96);
 
-    p = recordSession(p, {
-      id: '3',
-      routineId: 'CP-01',
-      completedAt: '2026-12-25T12:00:00Z',
-      durationSeconds: 600,
-      peakBpm: 146,
-      tempoOffset: 10,
-      rating: 'mostly-clean',
-    });
-    expect(p.personalBests['CP-01']).toBe(146);
+    p = updateLessonPersonalBest(p, 'CP-01-S1', 108);
+    expect(p.personalBests['CP-01-S1']).toBe(108);
   });
 
-  it('computes consecutive daily streaks accurately', () => {
-    const ref = new Date(2026, 11, 25, 18, 0, 0);
-    const sessions = [
-      {
-        id: '1',
-        routineId: 'CP-01',
-        completedAt: new Date(2026, 11, 25, 9, 0, 0).toISOString(),
-        durationSeconds: 600,
-        peakBpm: 132,
-        tempoOffset: 0,
-        rating: 'clean' as const,
-      },
-      {
-        id: '2',
-        routineId: 'FP-01',
-        completedAt: new Date(2026, 11, 24, 9, 0, 0).toISOString(),
-        durationSeconds: 600,
-        peakBpm: 156,
-        tempoOffset: 0,
-        rating: 'clean' as const,
-      },
-      {
-        id: '3',
-        routineId: 'BV-01',
-        completedAt: new Date(2026, 11, 23, 9, 0, 0).toISOString(),
-        durationSeconds: 600,
-        peakBpm: 156,
-        tempoOffset: 0,
-        rating: 'clean' as const,
-      },
-      // Gap on Dec 22
-      {
-        id: '4',
-        routineId: 'RL-01',
-        completedAt: new Date(2026, 11, 21, 9, 0, 0).toISOString(),
-        durationSeconds: 600,
-        peakBpm: 148,
-        tempoOffset: 0,
-        rating: 'clean' as const,
-      },
-    ];
-    expect(computeStreakDays(sessions, ref)).toBe(3);
+  it('toggles single-lesson completion on and off and updates streak on check-off', () => {
+    let p = createEmptyProgress();
+    p = toggleLessonCompleted(p, 'CP-01-S1', new Date('2026-12-26T10:00:00'));
+    expect(p.completedLessonIds).toEqual(['CP-01-S1']);
+    expect(p.streakDays).toBe(1);
+    expect(p.lastPracticeDate).toBe('2026-12-26');
+
+    // Uncheck leaves streak intact and removes lesson id
+    p = toggleLessonCompleted(p, 'CP-01-S1', new Date('2026-12-26T11:00:00'));
+    expect(p.completedLessonIds).toEqual([]);
+    expect(p.streakDays).toBe(1);
+
+    // Next day check-off increments streak
+    p = toggleLessonCompleted(p, 'CP-01-S2', new Date('2026-12-27T09:00:00'));
+    expect(p.completedLessonIds).toEqual(['CP-01-S2']);
+    expect(p.streakDays).toBe(2);
   });
 
-  it('recommends CP-01 on day 1 and avoids repeating the most recent routine', () => {
-    const empty = createEmptyProgress();
-    const firstRec = getParetoRecommendation(ALL_ROUTINES, empty);
-    expect(firstRec.routine.id).toBe('CP-01');
+  it('toggles favorite single lessons cleanly', () => {
+    let p = createEmptyProgress();
+    p = toggleFavoriteLesson(p, 'FP-01-S2');
+    expect(p.favoriteLessonIds).toEqual(['FP-01-S2']);
 
-    const afterOne = recordSession(empty, {
-      id: '1',
-      routineId: 'CP-01',
-      completedAt: new Date().toISOString(),
-      durationSeconds: 600,
-      peakBpm: 132,
-      tempoOffset: 0,
-      rating: 'clean',
+    p = toggleFavoriteLesson(p, 'FP-01-S2');
+    expect(p.favoriteLessonIds).toEqual([]);
+  });
+
+  it('records sessions, deduplicates completions, and updates streaks', () => {
+    let p = createEmptyProgress();
+    p = recordLessonSession(p, {
+      lessonId: 'CP-01-S1',
+      durationSec: 180,
+      maxBpm: 96,
+      markCompleted: true,
+      now: new Date('2026-12-24T10:00:00'),
     });
-    const secondRec = getParetoRecommendation(ALL_ROUTINES, afterOne);
-    expect(secondRec.routine.id).not.toBe('CP-01');
-    expect(secondRec.routine.category).not.toBe('crosspicking');
+    expect(p.completedLessonIds).toEqual(['CP-01-S1']);
+    expect(p.totalPracticeSec).toBe(180);
+    expect(p.streakDays).toBe(1);
+
+    // Same day duplicate completion
+    p = recordLessonSession(p, {
+      lessonId: 'CP-01-S1',
+      durationSec: 120,
+      maxBpm: 104,
+      markCompleted: true,
+      now: new Date('2026-12-24T18:00:00'),
+    });
+    expect(p.completedLessonIds).toEqual(['CP-01-S1']);
+    expect(p.personalBests['CP-01-S1']).toBe(104);
+    expect(p.totalPracticeSec).toBe(300);
+    expect(p.streakDays).toBe(1);
+
+    // Partial practice without marking completed
+    p = recordLessonSession(p, {
+      lessonId: 'CP-01-S2',
+      durationSec: 60,
+      maxBpm: 112,
+      markCompleted: false,
+      now: new Date('2026-12-25T10:00:00'),
+    });
+    expect(p.completedLessonIds).toEqual(['CP-01-S1']);
+    expect(p.streakDays).toBe(2);
+    expect(p.personalBests['CP-01-S2']).toBe(112);
+  });
+
+  it('migrates legacy routine-level and FlatpickForge v1 backups cleanly without re-expanding empty arrays', () => {
+    const migratedFromRoutine = mergeProgress({
+      completedRoutineIds: ['CP-01'],
+      favoriteRoutineIds: ['FP-01'],
+      sessions: [
+        {
+          id: 'old-1',
+          routineId: 'CP-01',
+          dateIso: '2026-12-25',
+          timestamp: 1234,
+          durationSec: 600,
+          maxBpm: 132,
+          completedFull: true,
+        },
+      ],
+    });
+    expect(migratedFromRoutine.completedLessonIds).toEqual([
+      'CP-01-S1',
+      'CP-01-S2',
+      'CP-01-S3',
+      'CP-01-S4',
+    ]);
+    expect(migratedFromRoutine.favoriteLessonIds).toEqual(['FP-01-S1']);
+    expect(migratedFromRoutine.sessions[0].lessonId).toBe('CP-01-S1');
+
+    // Legacy FlatpickForge v1 shape (favorites, sessions[].completedAt/durationSeconds/peakBpm/rating, personalBests, preferences)
+    const migratedV1 = mergeProgress({
+      favorites: ['BV-01'],
+      personalBests: { 'BV-01': 156 },
+      preferences: { ...DEFAULT_PREFERENCES, pickingStyle: 'economy', metronomeSound: 'bluegrass-chop' },
+      sessions: [
+        {
+          id: 'legacy-v1',
+          routineId: 'BV-01',
+          completedAt: '2026-12-25T15:00:00Z',
+          durationSeconds: 600,
+          peakBpm: 156,
+          rating: 'clean',
+        },
+      ],
+    });
+    expect(migratedV1.completedLessonIds).toEqual([
+      'BV-01-S1',
+      'BV-01-S2',
+      'BV-01-S3',
+      'BV-01-S4',
+    ]);
+    expect(migratedV1.favoriteLessonIds).toEqual(['BV-01-S1']);
+    expect(migratedV1.personalBests['BV-01-S4']).toBe(156);
+    expect(migratedV1.totalPracticeSec).toBe(600);
+    expect(migratedV1.sessions[0].lessonId).toBe('BV-01-S1');
+    expect(migratedV1.sessions[0].maxBpm).toBe(156);
+    expect(migratedV1.sessions[0].completedFull).toBe(true);
+    expect(migratedV1.preferences.pickingStyle).toBe('economy');
+    expect(migratedV1.preferences.metronomeSound).toBe('bluegrass-chop');
+
+    // Empty completedLessonIds array must NOT re-trigger legacy expansion
+    const uncheckedAll = mergeProgress({
+      completedLessonIds: [],
+      completedRoutineIds: ['CP-01'],
+      sessions: [
+        {
+          id: 'old-2',
+          routineId: 'BV-01',
+          completedAt: '2026-12-25T15:00:00Z',
+          durationSeconds: 600,
+          peakBpm: 156,
+          rating: 'clean',
+        },
+      ],
+    });
+    expect(uncheckedAll.completedLessonIds).toEqual([]);
+  });
+
+  it('resets streak after a missed day', () => {
+    expect(computeUpdatedStreak('2026-12-20', 5, '2026-12-25')).toBe(1);
+    expect(computeUpdatedStreak('2026-12-24', 5, '2026-12-25')).toBe(6);
+  });
+
+  it('round-trips JSON export and import', () => {
+    let p = createEmptyProgress();
+    p = updateLessonPersonalBest(p, 'PR-04-S3', 188);
+    p = toggleFavoriteLesson(p, 'PR-04-S3');
+    p = toggleLessonCompleted(p, 'PR-04-S3', new Date('2026-12-27T10:00:00'));
+    const json = exportProgressJson(p);
+    const restored = importProgressJson(json);
+    expect(restored).toEqual(p);
   });
 });

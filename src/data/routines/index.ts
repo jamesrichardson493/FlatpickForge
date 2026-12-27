@@ -1,4 +1,12 @@
-import type { CategoryMeta, DifficultyTier, Routine, RoutineCategory, TierMeta } from '../../types/practice';
+import type {
+  CategoryMeta,
+  DifficultyTier,
+  FlatpickLesson,
+  Routine,
+  RoutineCategory,
+  TierMeta,
+  UserProgress,
+} from '../../types/practice';
 import { CROSSPICKING_ROUTINES } from './crosspicking';
 import { FLATPICKING_ROUTINES } from './flatpicking';
 import { VOCABULARY_ROUTINES } from './vocabulary';
@@ -14,6 +22,52 @@ export const ALL_ROUTINES: Routine[] = [
   ...RHYTHM_LEAD_ROUTINES,
   ...PRECISION_ROUTINES,
 ];
+
+/** Module series metadata alias used for grouping single lessons in the Library. */
+export const ALL_MODULES: Routine[] = ALL_ROUTINES;
+
+/**
+ * Deterministic flat list of all 96 standalone single-topic lessons (24 series × 4 parts).
+ * Every lesson owns one focused screen and can be independently checked off as mastered.
+ */
+export const ALL_LESSONS: FlatpickLesson[] = (() => {
+  let num = 1;
+  const lessons: FlatpickLesson[] = [];
+  for (const routine of ALL_ROUTINES) {
+    for (const stage of routine.stages) {
+      lessons.push({
+        id: `${routine.id}-S${stage.stageNumber}`,
+        lessonNumber: num++,
+        moduleId: routine.id,
+        moduleTitle: routine.title,
+        moduleSubtitle: routine.subtitle,
+        partNumber: stage.stageNumber,
+        phaseLabel: stage.phaseLabel,
+        category: routine.category,
+        tier: routine.tier,
+        difficulty: stage.stageNumber,
+        title: stage.title,
+        keyCenter: routine.key,
+        capoNote: routine.capoNote,
+        paretoWhy: routine.paretoWhy,
+        targetBpm: stage.targetBpm,
+        recommendedDurationSec: stage.durationSeconds,
+        suggestedAutoRamp: stage.suggestedAutoRamp,
+        focusTag: stage.phaseLabel,
+        paretoCue: stage.paretoCue,
+        focusGoal: stage.focusGoal,
+        supportsEconomyPicking: stage.supportsEconomyPicking,
+        tags: routine.tags,
+        measures: stage.measures,
+      });
+    }
+  }
+  return lessons;
+})();
+
+const LESSON_INDEX_BY_ID = new Map<string, number>(
+  ALL_LESSONS.map((lesson, idx) => [lesson.id, idx])
+);
 
 export const CATEGORY_META: Record<RoutineCategory, CategoryMeta> = {
   crosspicking: {
@@ -108,4 +162,45 @@ export const TIER_META: Record<DifficultyTier, TierMeta> = {
 
 export function getRoutineById(id: string): Routine | undefined {
   return ALL_ROUTINES.find((r) => r.id === id);
+}
+
+export function getLessonById(id: string): FlatpickLesson | undefined {
+  const idx = LESSON_INDEX_BY_ID.get(id);
+  return idx !== undefined ? ALL_LESSONS[idx] : undefined;
+}
+
+export function getPrevLesson(id: string): FlatpickLesson | undefined {
+  const idx = LESSON_INDEX_BY_ID.get(id);
+  if (idx === undefined || idx <= 0) return undefined;
+  return ALL_LESSONS[idx - 1];
+}
+
+export function getNextLesson(id: string): FlatpickLesson | undefined {
+  const idx = LESSON_INDEX_BY_ID.get(id);
+  if (idx === undefined || idx >= ALL_LESSONS.length - 1) return undefined;
+  return ALL_LESSONS[idx + 1];
+}
+
+export function getLessonsForModule(moduleId: string): FlatpickLesson[] {
+  return ALL_LESSONS.filter((l) => l.moduleId === moduleId);
+}
+
+/**
+ * Recommends the next single lesson to master:
+ * returns the first uncompleted lesson in order, or cycles through the least-recently practiced one.
+ */
+export function pickNextLesson(progress: UserProgress): FlatpickLesson {
+  const completedSet = new Set(progress.completedLessonIds);
+  const nextUncompleted = ALL_LESSONS.find((l) => !completedSet.has(l.id));
+  if (nextUncompleted) return nextUncompleted;
+
+  if (progress.sessions.length === 0) return ALL_LESSONS[0];
+
+  const lastPlayed: Record<string, number> = {};
+  for (const s of progress.sessions) {
+    lastPlayed[s.lessonId] = Math.max(lastPlayed[s.lessonId] ?? 0, s.timestamp);
+  }
+  return [...ALL_LESSONS].sort(
+    (a, b) => (lastPlayed[a.id] ?? 0) - (lastPlayed[b.id] ?? 0)
+  )[0];
 }

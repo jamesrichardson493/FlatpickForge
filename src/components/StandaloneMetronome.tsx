@@ -1,11 +1,12 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Flame, Gauge, Sparkles } from 'lucide-react';
 import type { AutoRampConfig, MetronomeSound } from '../types/practice';
-import { PracticeAudioEngine } from '../audio/PracticeAudioEngine';
+import type { PracticeAudioEngine } from '../audio/PracticeAudioEngine';
 import { clampBpm } from '../audio/metronomeMath';
 import { PendulumMetronome } from './PendulumMetronome';
 
 interface StandaloneMetronomeProps {
+  engine: PracticeAudioEngine;
   defaultSound: MetronomeSound;
   defaultEighthTick: boolean;
   defaultVolume: number;
@@ -24,6 +25,7 @@ const BLUEGRASS_PRESETS = [
 ];
 
 export function StandaloneMetronome({
+  engine,
   defaultSound,
   defaultEighthTick,
   defaultVolume,
@@ -31,7 +33,6 @@ export function StandaloneMetronome({
   onEighthPrefChange,
   onVolumePrefChange,
 }: StandaloneMetronomeProps) {
-  const engine = useMemo(() => new PracticeAudioEngine(), []);
   const [bpm, setBpm] = useState(136);
   const [isPlaying, setIsPlaying] = useState(false);
   const [sound, setSound] = useState<MetronomeSound>(defaultSound);
@@ -45,7 +46,9 @@ export function StandaloneMetronome({
   });
 
   useEffect(() => {
+    engine.stop();
     engine.setEnableGuitarRef(false);
+    engine.setMeasures([]);
     engine.setBpm(136);
     engine.setSound(defaultSound);
     engine.setShowEighthTick(defaultEighthTick);
@@ -54,7 +57,9 @@ export function StandaloneMetronome({
     engine.setCallbacks({
       onBpmAutoRamp: (nextBpm) => setBpm(nextBpm),
     });
-    return () => engine.dispose();
+    return () => {
+      engine.stop();
+    };
   }, [engine]);
 
   const handleTogglePlay = useCallback(async () => {
@@ -76,7 +81,6 @@ export function StandaloneMetronome({
     [engine]
   );
 
-  // Space & arrow shortcuts inside standalone view
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
@@ -165,6 +169,7 @@ export function StandaloneMetronome({
             return (
               <button
                 key={preset.bpm}
+                type="button"
                 onClick={() => handleBpmChange(preset.bpm)}
                 className={`rounded-xl border p-3 text-left transition ${
                   active
