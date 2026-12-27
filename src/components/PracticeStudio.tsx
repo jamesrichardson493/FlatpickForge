@@ -1,119 +1,122 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
+  Check,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  Clock,
-  Lock,
-  Play,
-  Sparkles,
+  Circle,
+  Heart,
+  RotateCcw,
   Target,
-  TrendingUp,
+  Timer,
   Trophy,
-  Unlock,
 } from 'lucide-react';
 import type {
   AutoRampConfig,
+  FlatpickLesson,
   MetronomeSound,
   PickingStyle,
-  PracticeSessionLog,
-  Routine,
-  SessionRating,
   UserPreferences,
 } from '../types/practice';
 import { CATEGORY_META, TIER_META } from '../data/routines';
-import { PracticeAudioEngine, type AudioVisualSnapshot } from '../audio/PracticeAudioEngine';
+import type { AudioVisualSnapshot, PracticeAudioEngine } from '../audio/PracticeAudioEngine';
 import { clampBpm, formatTimeMMSS } from '../audio/metronomeMath';
 import { PendulumMetronome } from './PendulumMetronome';
 import { TablatureView } from './TablatureView';
 
 interface PracticeStudioProps {
-  routine: Routine;
+  engine: PracticeAudioEngine;
+  lesson: FlatpickLesson;
+  totalLessonCount: number;
+  isCompleted: boolean;
+  isFavorite: boolean;
+  personalBestBpm?: number;
+  prevLesson?: FlatpickLesson;
+  nextLesson?: FlatpickLesson;
   preferences: UserPreferences;
-  personalBest?: number;
-  nextRecommendedRoutine?: Routine;
   onUpdatePreferences: (patch: Partial<UserPreferences>) => void;
-  onSessionComplete: (log: PracticeSessionLog) => void;
-  onBackToLibrary: () => void;
-  onLaunchRoutine: (routineId: string) => void;
+  onBack: () => void;
+  onSelectLesson: (lesson: FlatpickLesson) => void;
+  onToggleCompleted: () => void;
+  onToggleFavorite: () => void;
+  onSavePersonalBest: (bpm: number) => void;
+  onLogSession: (params: { durationSec: number; maxBpm: number; markCompleted: boolean }) => void;
 }
 
 export function PracticeStudio({
-  routine,
+  engine,
+  lesson,
+  totalLessonCount,
+  isCompleted,
+  isFavorite,
+  personalBestBpm,
+  prevLesson,
+  nextLesson,
   preferences,
-  personalBest,
-  nextRecommendedRoutine,
   onUpdatePreferences,
-  onSessionComplete,
-  onBackToLibrary,
-  onLaunchRoutine,
+  onBack,
+  onSelectLesson,
+  onToggleCompleted,
+  onToggleFavorite,
+  onSavePersonalBest,
+  onLogSession,
 }: PracticeStudioProps) {
-  const engine = useMemo(() => new PracticeAudioEngine(), []);
+  const categoryMeta = CATEGORY_META[lesson.category];
+  const tierMeta = TIER_META[lesson.tier];
 
-  const [stageIndex, setStageIndex] = useState(0);
-  const [stageRemainingSec, setStageRemainingSec] = useState<number>(
-    routine.stages[0].durationSeconds
-  );
-  const [tempoOffset, setTempoOffset] = useState(0);
-  const [stageLocked, setStageLocked] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [bpm, setBpm] = useState(() => clampBpm(lesson.targetBpm));
   const [countInEnabled, setCountInEnabled] = useState(true);
   const [autoRamp, setAutoRamp] = useState<AutoRampConfig>({
-    enabled: routine.stages[0].suggestedAutoRamp,
+    enabled: lesson.suggestedAutoRamp,
     bpmStep: 2,
     everyBars: 4,
   });
 
-  const [bpm, setBpm] = useState(() => clampBpm(routine.stages[0].targetBpm));
-  const [peakBpmReached, setPeakBpmReached] = useState(() =>
-    clampBpm(routine.stages[0].targetBpm)
-  );
-  const [elapsedSeconds, setElapsedSeconds] = useState(0);
-  const [stageUpBanner, setStageUpBanner] = useState<string | null>(null);
-  const [showCompleteModal, setShowCompleteModal] = useState(false);
-  const [rating, setRating] = useState<SessionRating>('clean');
-  const [sessionNotes, setSessionNotes] = useState('');
-  const [sessionSaved, setSessionSaved] = useState(false);
-
-  // Sync playhead state without re-rendering 60 times a second (only when bar/slot changes!)
+  // Sync playhead state without re-rendering 60 times a second (only when bar/slot changes)
   const [playhead, setPlayhead] = useState({ bar: -1, slot: -1 });
   const lastPlayheadRef = useRef({ bar: -1, slot: -1 });
-  const bannerTimerRef = useRef<number | null>(null);
 
-  const activeStage = routine.stages[stageIndex];
-  const categoryMeta = CATEGORY_META[routine.category];
-  const tierMeta = TIER_META[routine.tier];
+  // Single-lesson elapsed focus timer (counts up while playing; never auto-advances)
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const [justMasteredBanner, setJustMasteredBanner] = useState(false);
+  const [pbSavedToast, setPbSavedToast] = useState(false);
+  const maxBpmReachedRef = useRef(clampBpm(lesson.targetBpm));
+  const lastNonMutedSoundRef = useRef<MetronomeSound>(
+    preferences.metronomeSound === 'muted' ? 'woodblock' : preferences.metronomeSound
+  );
 
-  // Reset studio state cleanly whenever user picks a different routine
+  useEffect(() => {
+    if (preferences.metronomeSound !== 'muted') {
+      lastNonMutedSoundRef.current = preferences.metronomeSound;
+    }
+  }, [preferences.metronomeSound]);
+
+  // Reset studio state cleanly whenever the active single lesson changes
   useEffect(() => {
     engine.stop();
     setIsPlaying(false);
-    setStageIndex(0);
-    setStageRemainingSec(routine.stages[0].durationSeconds);
-    setTempoOffset(0);
-    setStageLocked(false);
-    const startBpm = clampBpm(routine.stages[0].targetBpm);
-    setBpm(startBpm);
-    setPeakBpmReached(startBpm);
-    setElapsedSeconds(0);
-    setShowCompleteModal(false);
-    setSessionSaved(false);
-    setRating('clean');
-    setSessionNotes('');
+    setElapsedSec(0);
+    setJustMasteredBanner(false);
+    setPbSavedToast(false);
     setPlayhead({ bar: -1, slot: -1 });
     lastPlayheadRef.current = { bar: -1, slot: -1 };
+
+    const startBpm = clampBpm(lesson.targetBpm);
     const initRamp: AutoRampConfig = {
-      enabled: routine.stages[0].suggestedAutoRamp,
+      enabled: lesson.suggestedAutoRamp,
       bpmStep: 2,
       everyBars: 4,
     };
+    setBpm(startBpm);
     setAutoRamp(initRamp);
+    maxBpmReachedRef.current = startBpm;
 
-    engine.setMeasures(routine.stages[0].measures);
+    engine.setMeasures(lesson.measures);
     engine.setBpm(startBpm);
     engine.setAutoRamp(initRamp);
-  }, [routine, engine]);
+  }, [engine, lesson]);
 
   // Keep engine configured with latest preferences & callbacks
   useEffect(() => {
@@ -123,97 +126,33 @@ export function PracticeStudio({
     engine.setMetronomeVolume(preferences.metronomeVolume);
     engine.setGuitarVolume(preferences.guitarVolume);
     engine.setCountInEnabled(countInEnabled);
+    engine.setAutoRamp(autoRamp);
     engine.setCallbacks({
       onBpmAutoRamp: (nextBpm) => {
         setBpm(nextBpm);
-        setPeakBpmReached((prev) => Math.max(prev, nextBpm));
+        maxBpmReachedRef.current = Math.max(maxBpmReachedRef.current, nextBpm);
       },
     });
-  }, [engine, preferences, countInEnabled]);
+  }, [engine, preferences, countInEnabled, autoRamp]);
 
+  // 1-second elapsed timer while playing
   useEffect(() => {
-    return () => {
-      if (bannerTimerRef.current) window.clearTimeout(bannerTimerRef.current);
-      engine.dispose();
-    };
-  }, [engine]);
-
-  const showStageBanner = useCallback((label: string) => {
-    setStageUpBanner(label);
-    if (bannerTimerRef.current) window.clearTimeout(bannerTimerRef.current);
-    bannerTimerRef.current = window.setTimeout(() => setStageUpBanner(null), 2600);
-  }, []);
-
-  const switchToStage = useCallback(
-    async (nextIdx: number, autoResume = isPlaying, offsetOverride = tempoOffset) => {
-      const clampedIdx = Math.max(0, Math.min(3, nextIdx));
-      const stage = routine.stages[clampedIdx];
-      const nextBpm = clampBpm(stage.targetBpm + offsetOverride);
-      const nextRamp: AutoRampConfig = {
-        enabled: stage.suggestedAutoRamp,
-        bpmStep: 2,
-        everyBars: 4,
-      };
-
-      setStageIndex(clampedIdx);
-      setStageRemainingSec(stage.durationSeconds);
-      setBpm(nextBpm);
-      setPeakBpmReached((prev) => Math.max(prev, nextBpm));
-      setAutoRamp(nextRamp);
-      setPlayhead({ bar: -1, slot: -1 });
-      lastPlayheadRef.current = { bar: -1, slot: -1 };
-
-      engine.setMeasures(stage.measures);
-      engine.setAutoRamp(nextRamp);
-      engine.setBpm(nextBpm);
-
-      if (autoResume) {
-        await engine.start({ skipCountIn: false, bpm: nextBpm, resetBarCount: true });
-        setIsPlaying(true);
-      }
-    },
-    [routine, isPlaying, tempoOffset, engine]
-  );
-
-  // 1-second timer countdown driving automatic 10-minute progression
-  useEffect(() => {
-    if (!isPlaying || showCompleteModal) return;
-
+    if (!isPlaying) return;
     const id = window.setInterval(() => {
-      setElapsedSeconds((prev) => prev + 1);
-      setStageRemainingSec((prev) => {
-        if (stageLocked) return prev;
-        if (prev > 1) return prev - 1;
-
-        // Stage reached 0:00!
-        if (stageIndex < 3) {
-          const nextIdx = stageIndex + 1;
-          const nextStage = routine.stages[nextIdx];
-          showStageBanner(`Stage ${nextIdx + 1}: ${nextStage.phaseLabel}`);
-          void switchToStage(nextIdx, true);
-          return nextStage.durationSeconds;
-        } else {
-          // Entire 10-minute routine completed!
-          engine.stop();
-          setIsPlaying(false);
-          setShowCompleteModal(true);
-          return 0;
-        }
-      });
+      setElapsedSec((prev) => prev + 1);
     }, 1000);
-
     return () => window.clearInterval(id);
-  }, [isPlaying, stageLocked, stageIndex, routine, switchToStage, engine, showCompleteModal]);
+  }, [isPlaying]);
 
-  const totalRemainingSec = useMemo(() => {
-    let sum = stageRemainingSec;
-    for (let i = stageIndex + 1; i < 4; i++) {
-      sum += routine.stages[i].durationSeconds;
+  const flushSessionIfPracticed = useCallback(() => {
+    if (elapsedSec >= 15) {
+      onLogSession({
+        durationSec: elapsedSec,
+        maxBpm: Math.max(maxBpmReachedRef.current, bpm),
+        markCompleted: false,
+      });
     }
-    return sum;
-  }, [stageIndex, stageRemainingSec, routine]);
-
-  const totalProgressPct = Math.min(100, Math.max(0, ((600 - totalRemainingSec) / 600) * 100));
+  }, [elapsedSec, bpm, onLogSession]);
 
   const handleTogglePlay = useCallback(async () => {
     if (isPlaying) {
@@ -222,32 +161,28 @@ export function PracticeStudio({
       setPlayhead({ bar: -1, slot: -1 });
       lastPlayheadRef.current = { bar: -1, slot: -1 };
     } else {
-      engine.setMeasures(activeStage.measures);
+      engine.setMeasures(lesson.measures);
       engine.setAutoRamp(autoRamp);
       await engine.start({ skipCountIn: !countInEnabled, bpm, resetBarCount: true });
       setIsPlaying(true);
     }
-  }, [isPlaying, engine, activeStage, autoRamp, countInEnabled, bpm]);
+  }, [isPlaying, engine, lesson.measures, autoRamp, countInEnabled, bpm]);
+
+  const handleRestart = useCallback(async () => {
+    engine.setMeasures(lesson.measures);
+    engine.setAutoRamp(autoRamp);
+    await engine.start({ skipCountIn: !countInEnabled, bpm, resetBarCount: true });
+    setIsPlaying(true);
+  }, [engine, lesson.measures, autoRamp, countInEnabled, bpm]);
 
   const handleBpmChange = useCallback(
     (nextBpm: number) => {
       const clamped = clampBpm(nextBpm);
       setBpm(clamped);
-      setPeakBpmReached((prev) => Math.max(prev, clamped));
+      maxBpmReachedRef.current = Math.max(maxBpmReachedRef.current, clamped);
       engine.setBpm(clamped);
     },
     [engine]
-  );
-
-  const handleTempoOffsetChange = useCallback(
-    (nextOffset: number) => {
-      const clampedOffset = Math.max(-30, Math.min(40, nextOffset));
-      setTempoOffset(clampedOffset);
-      const nextBpm = clampBpm(activeStage.targetBpm + clampedOffset);
-      setBpm(nextBpm);
-      engine.setBpm(nextBpm);
-    },
-    [activeStage, engine]
   );
 
   const handleVisualFrame = useCallback((snap: AudioVisualSnapshot) => {
@@ -259,270 +194,275 @@ export function PracticeStudio({
     }
   }, []);
 
-  const handleRestartStage = useCallback(async () => {
-    setStageRemainingSec(activeStage.durationSeconds);
-    const resetBpm = clampBpm(activeStage.targetBpm + tempoOffset);
-    setBpm(resetBpm);
-    engine.setBpm(resetBpm);
-    if (isPlaying) {
-      await engine.start({ skipCountIn: !countInEnabled, bpm: resetBpm, resetBarCount: true });
+  const handleMasteryClick = useCallback(() => {
+    if (!isCompleted) {
+      if (elapsedSec >= 5) {
+        onLogSession({
+          durationSec: elapsedSec,
+          maxBpm: Math.max(maxBpmReachedRef.current, bpm),
+          markCompleted: true,
+        });
+      } else {
+        onToggleCompleted();
+      }
+      setJustMasteredBanner(true);
+    } else {
+      onToggleCompleted();
+      setJustMasteredBanner(false);
     }
-  }, [activeStage, tempoOffset, engine, isPlaying, countInEnabled]);
+  }, [isCompleted, elapsedSec, bpm, onLogSession, onToggleCompleted]);
+
+  const handleSavePb = () => {
+    onSavePersonalBest(bpm);
+    setPbSavedToast(true);
+    window.setTimeout(() => setPbSavedToast(false), 1800);
+  };
+
+  const handleNavigateLesson = useCallback(
+    (target: FlatpickLesson) => {
+      engine.stop();
+      setIsPlaying(false);
+      flushSessionIfPracticed();
+      onSelectLesson(target);
+    },
+    [engine, flushSessionIfPracticed, onSelectLesson]
+  );
+
+  const handleBackClick = useCallback(() => {
+    engine.stop();
+    setIsPlaying(false);
+    flushSessionIfPracticed();
+    onBack();
+  }, [engine, flushSessionIfPracticed, onBack]);
 
   // Keyboard shortcuts
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (
-        showCompleteModal ||
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
-      ) {
-        return;
-      }
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
       if (e.code === 'Space') {
         e.preventDefault();
         void handleTogglePlay();
+      } else if (e.key === 'c' || e.key === 'C') {
+        handleMasteryClick();
+      } else if (e.key === 'ArrowLeft' && prevLesson) {
+        e.preventDefault();
+        handleNavigateLesson(prevLesson);
+      } else if (e.key === 'ArrowRight' && nextLesson) {
+        e.preventDefault();
+        handleNavigateLesson(nextLesson);
+      } else if (e.key === 'r' || e.key === 'R') {
+        void handleRestart();
       } else if (e.code === 'ArrowUp') {
         e.preventDefault();
         handleBpmChange(bpm + 2);
       } else if (e.code === 'ArrowDown') {
         e.preventDefault();
         handleBpmChange(bpm - 2);
-      } else if (e.code === 'ArrowLeft') {
-        e.preventDefault();
-        if (stageIndex > 0) void switchToStage(stageIndex - 1);
-      } else if (e.code === 'ArrowRight') {
-        e.preventDefault();
-        if (stageIndex < 3) void switchToStage(stageIndex + 1);
       } else if (e.key === 'g' || e.key === 'G') {
         onUpdatePreferences({ enableGuitarRef: !preferences.enableGuitarRef });
-      } else if (e.key === 'r' || e.key === 'R') {
-        void handleRestartStage();
+      } else if (e.key === 'm' || e.key === 'M') {
+        onUpdatePreferences({
+          metronomeSound:
+            preferences.metronomeSound === 'muted' ? lastNonMutedSoundRef.current : 'muted',
+        });
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [
-    showCompleteModal,
-    handleTogglePlay,
-    handleBpmChange,
-    bpm,
-    stageIndex,
-    switchToStage,
-    preferences.enableGuitarRef,
-    onUpdatePreferences,
-    handleRestartStage,
-  ]);
+  });
 
-  const handleSaveSession = () => {
-    if (sessionSaved) return;
-    const log: PracticeSessionLog = {
-      id: `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
-      routineId: routine.id,
-      completedAt: new Date().toISOString(),
-      durationSeconds: Math.max(60, elapsedSeconds || 600),
-      peakBpm: peakBpmReached,
-      tempoOffset,
-      rating,
-      notes: sessionNotes.trim() || undefined,
-    };
-    onSessionComplete(log);
-    setSessionSaved(true);
-  };
+  const recPct = Math.min(100, (elapsedSec / Math.max(1, lesson.recommendedDurationSec)) * 100);
 
   return (
     <div className="space-y-5">
-      {/* Top Routine Header */}
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div className="space-y-1.5">
-          <button
-            onClick={() => {
-              engine.stop();
-              setIsPlaying(false);
-              onBackToLibrary();
-            }}
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#a89581] transition hover:text-amber-300"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            All 24 Routines
-          </button>
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="font-mono text-xs font-bold text-amber-400">{routine.id}</span>
-            <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${categoryMeta.badgeClass}`}>
-              {categoryMeta.label}
-            </span>
-            <span className={`rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${tierMeta.colorClass}`}>
-              {tierMeta.label}
-            </span>
-            <span className="rounded-full border border-[#3a2e25] bg-[#1a1511] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#d6c5b0]">
-              Key of {routine.key}
-            </span>
-            {personalBest && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-300">
-                <Trophy className="h-3 w-3" />
-                PB {personalBest}
-              </span>
-            )}
-          </div>
-          <h1 className="font-display text-2xl font-bold text-[#f5efe6] sm:text-3xl">
-            {routine.title}
-          </h1>
-          <p className="text-sm text-[#a89581]">{routine.subtitle}</p>
-        </div>
-
-        {/* 10:00 Master Countdown + Finish button */}
-        <div className="flex items-center gap-3 rounded-2xl border border-[#2d241e] bg-[#181310] px-4 py-3">
-          <div>
-            <div className="flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#8d7a67]">
-              <Clock className="h-3 w-3 text-amber-400" />
-              Routine Clock
-            </div>
-            <div className="mt-0.5 font-mono text-2xl font-bold text-[#f5efe6] tabular-nums">
-              {formatTimeMMSS(totalRemainingSec)}
-              <span className="ml-1.5 text-xs font-normal text-[#7a6958]">/ 10:00</span>
-            </div>
-          </div>
-          <button
-            onClick={() => {
-              engine.stop();
-              setIsPlaying(false);
-              setShowCompleteModal(true);
-            }}
-            className="rounded-xl border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-200 transition hover:bg-emerald-500/25"
-          >
-            Finish &amp; Log
-          </button>
-        </div>
-      </div>
-
-      {/* Stage-Up transition toast */}
-      {stageUpBanner && (
-        <div className="flex items-center justify-center gap-2 rounded-xl border border-amber-400/50 bg-amber-500/15 px-4 py-2.5 text-sm font-semibold text-amber-200 shadow-lg">
-          <Sparkles className="h-4 w-4 text-amber-300" />
-          <span>Advancing → {stageUpBanner}</span>
-        </div>
-      )}
-
-      {/* 4-Stage Progressive Difficulty Stepper + Global Tempo Offset */}
-      <div className="rounded-2xl border border-[#2d241e] bg-[#181310] p-3.5">
-        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.14em] text-[#c8b9a6]">
-              10-Min Difficulty Ramp
-            </span>
-            <span className="font-mono text-[11px] text-amber-300">
-              {routine.stages[0].targetBpm + tempoOffset} →{' '}
-              {routine.stages[3].targetBpm + tempoOffset} BPM
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2">
-            {/* Global Tempo Offset */}
-            <div className="flex items-center gap-1.5 rounded-lg border border-[#2d241e] bg-[#120f0d] px-2.5 py-1">
-              <span className="text-[11px] text-[#8d7a67]">Offset:</span>
-              <button
-                onClick={() => handleTempoOffsetChange(tempoOffset - 5)}
-                className="rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#c8b9a6] hover:bg-[#241d18] hover:text-amber-200"
-              >
-                -5
-              </button>
-              <span
-                className={`min-w-[38px] text-center font-mono text-xs font-bold ${
-                  tempoOffset === 0
-                    ? 'text-[#c8b9a6]'
-                    : tempoOffset > 0
-                    ? 'text-emerald-300'
-                    : 'text-sky-300'
-                }`}
-              >
-                {tempoOffset > 0 ? `+${tempoOffset}` : tempoOffset}
-              </span>
-              <button
-                onClick={() => handleTempoOffsetChange(tempoOffset + 5)}
-                className="rounded px-1.5 py-0.5 font-mono text-[11px] font-semibold text-[#c8b9a6] hover:bg-[#241d18] hover:text-amber-200"
-              >
-                +5
-              </button>
-            </div>
-
-            {/* Lock Stage toggle */}
+      {/* Focused Single-Lesson Header */}
+      <div className="rounded-2xl border border-[#2d241e] bg-[#181310] p-4 shadow-xl sm:p-5">
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          <div className="flex items-start gap-3">
             <button
-              onClick={() => setStageLocked((v) => !v)}
-              className={`inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1 text-[11px] font-medium transition ${
-                stageLocked
-                  ? 'border-amber-400/50 bg-amber-500/15 text-amber-200'
-                  : 'border-[#2d241e] bg-[#120f0d] text-[#9c8976] hover:text-[#f5efe6]'
-              }`}
-              title="Freeze on current stage to loop a tricky passage"
+              type="button"
+              onClick={handleBackClick}
+              className="mt-0.5 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-[#3a2e25] bg-[#120f0d] px-2.5 font-mono text-[11px] font-semibold text-[#c8b9a6] transition hover:border-amber-500/50 hover:text-[#f5efe6]"
+              title="Back to Lessons"
             >
-              {stageLocked ? <Lock className="h-3 w-3" /> : <Unlock className="h-3 w-3" />}
-              {stageLocked ? 'Stage Locked' : 'Auto-Advance'}
+              <ArrowLeft className="h-3.5 w-3.5" />
+              <span className="hidden sm:inline">Lessons</span>
+            </button>
+
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-md bg-[#2a211b] px-2 py-0.5 font-mono text-[10px] font-bold text-amber-300 tabular-nums">
+                  Lesson #{lesson.lessonNumber} of {totalLessonCount}
+                </span>
+                <span className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${categoryMeta.badgeClass}`}>
+                  {categoryMeta.label}
+                </span>
+                <span className={`rounded-md border px-2 py-0.5 font-mono text-[10px] font-semibold ${tierMeta.colorClass}`}>
+                  {tierMeta.label}
+                </span>
+                <span className="font-mono text-[10px] text-[#9c8976]">
+                  {lesson.moduleId} · {lesson.moduleTitle} ({lesson.partNumber}/4)
+                </span>
+              </div>
+
+              <div className="mt-1.5 flex flex-wrap items-center gap-2.5">
+                <h1 className="font-display text-2xl font-bold tracking-tight text-[#f5efe6] sm:text-3xl">
+                  {lesson.title}
+                </h1>
+                <span className="rounded-md border border-[#3a2e25] bg-[#120f0d] px-2 py-0.5 font-mono text-[11px] font-semibold text-[#d6c5b0]">
+                  Key of {lesson.keyCenter}
+                </span>
+              </div>
+
+              <div className="mt-1.5 flex flex-wrap items-center gap-3 font-mono text-[11px] text-[#9c8976]">
+                <span
+                  className="tracking-tighter text-amber-400"
+                  title={`Difficulty ${lesson.difficulty}/4`}
+                >
+                  {'★'.repeat(lesson.difficulty)}
+                  <span className="text-[#3f332a]">{'★'.repeat(4 - lesson.difficulty)}</span>
+                </span>
+                <span>{lesson.focusTag}</span>
+                <span>·</span>
+                <span className="text-[#e6d8c6]">Target {lesson.targetBpm} BPM</span>
+                <span>·</span>
+                <span>{lesson.capoNote}</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Primary Single-Lesson Actions: Mastery Toggle & Prev/Next */}
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={handleMasteryClick}
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold transition ${
+                isCompleted
+                  ? 'bg-emerald-500 text-[#120f0d] shadow-[0_0_20px_rgba(52,211,153,0.4)] hover:bg-emerald-400'
+                  : 'border border-emerald-400/55 bg-emerald-500/12 text-emerald-200 hover:bg-emerald-500/25'
+              }`}
+              title="Check off this lesson as mastered (C)"
+            >
+              {isCompleted ? (
+                <>
+                  <Check className="h-4 w-4 stroke-[3]" />
+                  Mastered
+                </>
+              ) : (
+                <>
+                  <Circle className="h-4 w-4" />
+                  Mark as Mastered
+                </>
+              )}
+            </button>
+
+            <div className="flex items-center gap-1 rounded-xl border border-[#3a2e25] bg-[#120f0d] p-0.5">
+              <button
+                type="button"
+                disabled={!prevLesson}
+                onClick={() => prevLesson && handleNavigateLesson(prevLesson)}
+                className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 font-mono text-[10px] font-semibold text-[#c8b9a6] transition hover:bg-[#241d18] hover:text-[#f5efe6] disabled:cursor-not-allowed disabled:opacity-35"
+                title={prevLesson ? `Previous: ${prevLesson.title} (←)` : 'First lesson'}
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+                Prev
+              </button>
+              <button
+                type="button"
+                disabled={!nextLesson}
+                onClick={() => nextLesson && handleNavigateLesson(nextLesson)}
+                className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 font-mono text-[10px] font-semibold text-[#c8b9a6] transition hover:bg-[#241d18] hover:text-[#f5efe6] disabled:cursor-not-allowed disabled:opacity-35"
+                title={nextLesson ? `Next: ${nextLesson.title} (→)` : 'Last lesson'}
+              >
+                Next
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {/* Slim Secondary Bar: Elapsed Focus Timer, Save PB, Favorite */}
+        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-3 border-t border-[#261f1a] pt-3">
+          <div className="flex min-w-[210px] flex-1 items-center gap-3">
+            <Timer className="h-3.5 w-3.5 shrink-0 text-amber-400" />
+            <div className="flex items-baseline gap-1.5 font-mono text-xs tabular-nums">
+              <span className="font-bold text-[#f5efe6]">{formatTimeMMSS(elapsedSec)}</span>
+              <span className="text-[10px] text-[#8d7a67]">
+                / rec {formatTimeMMSS(lesson.recommendedDurationSec)}
+              </span>
+            </div>
+            <div className="h-1.5 max-w-[220px] flex-1 overflow-hidden rounded-full bg-[#241d18]">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all duration-500"
+                style={{ width: `${recPct}%` }}
+              />
+            </div>
+            <button
+              type="button"
+              onClick={() => setElapsedSec(0)}
+              title="Reset timer"
+              className="rounded p-1 text-[#8d7a67] transition hover:text-[#f5efe6]"
+            >
+              <RotateCcw className="h-3 w-3" />
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleSavePb}
+              className="inline-flex items-center gap-1.5 rounded-lg border border-amber-400/40 bg-amber-500/12 px-2.5 py-1 font-mono text-[10px] font-bold text-amber-200 transition hover:bg-amber-500/20"
+              title="Save current BPM as personal best for this lesson"
+            >
+              <Trophy className="h-3 w-3" />
+              {pbSavedToast
+                ? 'Saved!'
+                : personalBestBpm
+                ? `PB ${personalBestBpm} BPM`
+                : 'Save PB'}
+            </button>
+
+            <button
+              type="button"
+              onClick={onToggleFavorite}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[#3a2e25] bg-[#120f0d] text-[#8d7a67] transition hover:text-rose-400"
+              title={isFavorite ? 'Remove from saved' : 'Save this lesson'}
+            >
+              <Heart className={`h-3.5 w-3.5 ${isFavorite ? 'fill-rose-400 text-rose-400' : ''}`} />
             </button>
           </div>
         </div>
-
-        {/* 10-minute overall progress bar */}
-        <div className="mb-3 h-1.5 overflow-hidden rounded-full bg-[#241d18]">
-          <div
-            className="h-full rounded-full bg-gradient-to-r from-emerald-400 via-amber-400 to-orange-500 transition-all duration-500"
-            style={{ width: `${totalProgressPct}%` }}
-          />
-        </div>
-
-        <div className="grid grid-cols-2 gap-2 lg:grid-cols-4">
-          {routine.stages.map((st, idx) => {
-            const isActive = idx === stageIndex;
-            const isDone = idx < stageIndex;
-            const effectiveStageBpm = clampBpm(st.targetBpm + tempoOffset);
-            return (
-              <button
-                key={st.stageNumber}
-                onClick={() => void switchToStage(idx)}
-                className={`rounded-xl border p-2.5 text-left transition ${
-                  isActive
-                    ? 'border-amber-400/65 bg-amber-500/12 shadow-[0_0_20px_rgba(245,158,11,0.1)]'
-                    : isDone
-                    ? 'border-emerald-500/25 bg-emerald-500/5 hover:border-emerald-500/45'
-                    : 'border-[#261f1a] bg-[#14100d] hover:border-[#3e3127]'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-1">
-                  <span
-                    className={`font-mono text-[10px] font-bold uppercase tracking-wider ${
-                      isActive
-                        ? 'text-amber-300'
-                        : isDone
-                        ? 'text-emerald-300'
-                        : 'text-[#8d7a67]'
-                    }`}
-                  >
-                    {idx + 1}. {st.phaseLabel}
-                  </span>
-                  <span className="font-mono text-[10px] font-semibold text-[#d6c5b0]">
-                    {effectiveStageBpm}
-                  </span>
-                </div>
-                <div className="mt-1 truncate text-xs font-semibold text-[#f5efe6]">
-                  {st.title}
-                </div>
-                <div className="mt-1.5 flex items-center justify-between text-[10px] text-[#8d7a67]">
-                  <span className="font-mono">
-                    {isActive
-                      ? formatTimeMMSS(stageRemainingSec)
-                      : formatTimeMMSS(st.durationSeconds)}
-                  </span>
-                  {st.suggestedAutoRamp && (
-                    <span className="inline-flex items-center gap-0.5 text-emerald-300">
-                      <TrendingUp className="h-2.5 w-2.5" />
-                      Ramp
-                    </span>
-                  )}
-                </div>
-              </button>
-            );
-          })}
-        </div>
       </div>
+
+      {/* Post-Mastery Banner with Direct Next Lesson CTA */}
+      {justMasteredBanner && isCompleted && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-emerald-400/45 bg-emerald-500/12 px-4 py-3 text-sm text-emerald-100">
+          <div className="flex items-center gap-2 font-medium">
+            <CheckCircle2 className="h-5 w-5 text-emerald-400" />
+            <span>
+              <strong>{lesson.title}</strong> checked off as mastered!
+            </span>
+          </div>
+          {nextLesson ? (
+            <button
+              type="button"
+              onClick={() => handleNavigateLesson(nextLesson)}
+              className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500 px-3.5 py-1.5 font-mono text-xs font-bold text-[#120f0d] transition hover:bg-emerald-400"
+            >
+              Next: {nextLesson.title}
+              <ChevronRight className="h-3.5 w-3.5" />
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={handleBackClick}
+              className="inline-flex items-center gap-1 rounded-lg bg-emerald-500/25 px-3 py-1.5 font-mono text-xs font-bold text-emerald-100 hover:bg-emerald-500/35"
+            >
+              Back to All Lessons
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Main 2-column Studio Workspace */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-[420px_minmax(0,1fr)]">
@@ -556,16 +496,16 @@ export function PracticeStudio({
           }
           onMetronomeVolumeChange={(vol) => onUpdatePreferences({ metronomeVolume: vol })}
           onGuitarVolumeChange={(vol) => onUpdatePreferences({ guitarVolume: vol })}
-          onRestart={() => void handleRestartStage()}
+          onRestart={() => void handleRestart()}
           onVisualFrame={handleVisualFrame}
         />
 
-        {/* Right: Tablature + High-Signal Pareto Coaching */}
+        {/* Right: Tablature + High-Signal Pareto Focus Cue */}
         <div className="space-y-4">
           <TablatureView
-            measures={activeStage.measures}
+            measures={lesson.measures}
             pickingStyle={preferences.pickingStyle}
-            supportsEconomyPicking={activeStage.supportsEconomyPicking}
+            supportsEconomyPicking={lesson.supportsEconomyPicking}
             activeBarIndex={playhead.bar}
             activeSlotIndex={playhead.slot}
             onPickingStyleChange={(style: PickingStyle) =>
@@ -573,180 +513,80 @@ export function PracticeStudio({
             }
           />
 
-          {/* Stage Biomechanical Cue Card */}
+          {/* Single-Lesson Biomechanical Cue Card */}
           <div className="rounded-2xl border border-[#2d241e] bg-gradient-to-br from-[#1d1713] to-[#15110e] p-4">
-            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2">
-                <Target className="h-4 w-4 text-amber-400" />
-                <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-amber-300">
-                  High-Signal Form Cue · Stage {activeStage.stageNumber}
-                </span>
-              </div>
-              <div className="flex items-center gap-1.5">
-                <button
-                  disabled={stageIndex === 0}
-                  onClick={() => void switchToStage(stageIndex - 1)}
-                  className="inline-flex h-7 items-center gap-0.5 rounded-lg border border-[#3a2e25] bg-[#1a1410] px-2 text-[11px] font-medium text-[#c8b9a6] transition hover:border-amber-500/40 hover:text-amber-200 disabled:opacity-35"
-                >
-                  <ChevronLeft className="h-3.5 w-3.5" />
-                  Prev
-                </button>
-                <button
-                  disabled={stageIndex === 3}
-                  onClick={() => void switchToStage(stageIndex + 1)}
-                  className="inline-flex h-7 items-center gap-0.5 rounded-lg border border-[#3a2e25] bg-[#1a1410] px-2 text-[11px] font-medium text-[#c8b9a6] transition hover:border-amber-500/40 hover:text-amber-200 disabled:opacity-35"
-                >
-                  Next
-                  <ChevronRight className="h-3.5 w-3.5" />
-                </button>
-              </div>
+            <div className="mb-2.5 flex items-center gap-2">
+              <Target className="h-4 w-4 text-amber-400" />
+              <span className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-amber-300">
+                High-Signal Form Cue · {lesson.focusTag}
+              </span>
             </div>
 
-            <p className="text-[15px] leading-relaxed text-[#f5efe6]">{activeStage.paretoCue}</p>
+            <p className="text-[15px] leading-relaxed text-[#f5efe6]">{lesson.paretoCue}</p>
 
             <div className="mt-3 grid gap-3 border-t border-[#261f1a] pt-3 sm:grid-cols-2">
               <div>
                 <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
                   Clean Execution Target
                 </span>
-                <p className="mt-1 text-xs leading-relaxed text-[#c8b9a6]">
-                  {activeStage.focusGoal}
-                </p>
+                <p className="mt-1 text-xs leading-relaxed text-[#c8b9a6]">{lesson.focusGoal}</p>
               </div>
               <div>
                 <span className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#a89581]">
                   Why This Works (80/20 ROI)
                 </span>
-                <p className="mt-1 text-xs leading-relaxed text-[#9c8976]">{routine.paretoWhy}</p>
+                <p className="mt-1 text-xs leading-relaxed text-[#9c8976]">{lesson.paretoWhy}</p>
               </div>
             </div>
+          </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-[#261f1a] pt-2.5 text-[11px] text-[#7a6958]">
-              <span>Capo tip: {routine.capoNote}</span>
-              <span className="font-mono">
-                Keys: [Space] Play · [↑/↓] ±2 BPM · [←/→] Stage · [G] Gtr · [R] Restart
-              </span>
-            </div>
+          {/* Keyboard Shortcuts Strip */}
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 rounded-xl border border-[#261f1a] bg-[#14100d] px-4 py-2 font-mono text-[10px] text-[#8d7a67]">
+            <span>
+              <kbd className="rounded border border-[#3a2e25] bg-[#1e1814] px-1.5 py-0.5 text-[#d6c5b0]">
+                Space
+              </kbd>{' '}
+              Play/Pause
+            </span>
+            <span>
+              <kbd className="rounded border border-[#3a2e25] bg-[#1e1814] px-1.5 py-0.5 text-[#d6c5b0]">
+                C
+              </kbd>{' '}
+              Toggle Mastered
+            </span>
+            <span>
+              <kbd className="rounded border border-[#3a2e25] bg-[#1e1814] px-1.5 py-0.5 text-[#d6c5b0]">
+                ←/→
+              </kbd>{' '}
+              Prev/Next
+            </span>
+            <span>
+              <kbd className="rounded border border-[#3a2e25] bg-[#1e1814] px-1.5 py-0.5 text-[#d6c5b0]">
+                R
+              </kbd>{' '}
+              Restart
+            </span>
+            <span>
+              <kbd className="rounded border border-[#3a2e25] bg-[#1e1814] px-1.5 py-0.5 text-[#d6c5b0]">
+                ↑/↓
+              </kbd>{' '}
+              ±2 BPM
+            </span>
+            <span>
+              <kbd className="rounded border border-[#3a2e25] bg-[#1e1814] px-1.5 py-0.5 text-[#d6c5b0]">
+                G
+              </kbd>{' '}
+              Guitar Ref
+            </span>
+            <span>
+              <kbd className="rounded border border-[#3a2e25] bg-[#1e1814] px-1.5 py-0.5 text-[#d6c5b0]">
+                M
+              </kbd>{' '}
+              Mute Click
+            </span>
           </div>
         </div>
       </div>
-
-      {/* Session Complete Modal */}
-      {showCompleteModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
-          <div className="w-full max-w-md rounded-2xl border border-amber-500/35 bg-[#191410] p-6 shadow-2xl">
-            <div className="flex items-center gap-3">
-              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-300">
-                <CheckCircle2 className="h-6 w-6" />
-              </div>
-              <div>
-                <h2 className="font-display text-xl font-bold text-[#f5efe6]">
-                  {totalRemainingSec === 0 ? '10-Minute Routine Complete!' : 'Log Practice Session'}
-                </h2>
-                <p className="text-xs text-[#a89581]">
-                  {routine.id} · {routine.title}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl border border-[#2a221c] bg-[#130f0c] p-3">
-              <div>
-                <span className="text-[10px] uppercase tracking-wider text-[#8d7a67]">Peak BPM</span>
-                <div className="font-mono text-2xl font-bold text-amber-300">{peakBpmReached}</div>
-              </div>
-              <div>
-                <span className="text-[10px] uppercase tracking-wider text-[#8d7a67]">Time Logged</span>
-                <div className="font-mono text-2xl font-bold text-[#f5efe6]">
-                  {formatTimeMMSS(Math.max(elapsedSeconds, totalRemainingSec === 0 ? 600 : elapsedSeconds))}
-                </div>
-              </div>
-            </div>
-
-            {!sessionSaved ? (
-              <>
-                <div className="mt-4">
-                  <label className="text-xs font-semibold text-[#c8b9a6]">
-                    How clean was your precision at peak tempo?
-                  </label>
-                  <div className="mt-2 grid grid-cols-3 gap-2">
-                    {(
-                      [
-                        { id: 'clean', label: 'Clean', active: 'border-emerald-400 bg-emerald-500/20 text-emerald-200' },
-                        { id: 'mostly-clean', label: 'Mostly Clean', active: 'border-amber-400 bg-amber-500/20 text-amber-200' },
-                        { id: 'needs-work', label: 'Needs Work', active: 'border-rose-400 bg-rose-500/20 text-rose-200' },
-                      ] as const
-                    ).map((opt) => (
-                      <button
-                        key={opt.id}
-                        onClick={() => setRating(opt.id)}
-                        className={`rounded-lg border px-2 py-2 text-xs font-semibold transition ${
-                          rating === opt.id
-                            ? opt.active
-                            : 'border-[#312720] bg-[#130f0c] text-[#9c8976] hover:text-[#f5efe6]'
-                        }`}
-                      >
-                        {opt.label}
-                      </button>
-                    ))}
-                  </div>
-                  <p className="mt-1.5 text-[11px] text-[#7a6958]">
-                    &ldquo;Clean&rdquo; and &ldquo;Mostly Clean&rdquo; update your Personal Best BPM.
-                  </p>
-                </div>
-
-                <div className="mt-4">
-                  <label className="text-xs font-semibold text-[#c8b9a6]">Quick note (optional)</label>
-                  <textarea
-                    value={sessionNotes}
-                    onChange={(e) => setSessionNotes(e.target.value)}
-                    placeholder="e.g., Upstroke cross on bar 3 felt super loose today..."
-                    rows={2}
-                    className="mt-1.5 w-full rounded-xl border border-[#312720] bg-[#130f0c] px-3 py-2 text-xs text-[#f5efe6] placeholder-[#6b5c4f] focus:border-amber-500/50 focus:outline-none"
-                  />
-                </div>
-
-                <div className="mt-5 flex items-center gap-2.5">
-                  <button
-                    onClick={() => setShowCompleteModal(false)}
-                    className="flex-1 rounded-xl border border-[#3a2e25] bg-[#1c1612] px-4 py-2.5 text-sm font-medium text-[#c8b9a6] transition hover:text-[#f5efe6]"
-                  >
-                    Keep Practicing
-                  </button>
-                  <button
-                    onClick={handleSaveSession}
-                    className="flex-1 rounded-xl bg-gradient-to-b from-amber-400 to-amber-600 px-4 py-2.5 text-sm font-bold text-[#120f0d] transition hover:from-amber-300 hover:to-amber-500"
-                  >
-                    Save Session
-                  </button>
-                </div>
-              </>
-            ) : (
-              <div className="mt-5 space-y-3">
-                <div className="rounded-xl border border-emerald-500/35 bg-emerald-500/10 p-3 text-center text-sm font-semibold text-emerald-200">
-                  Saved to your Practice Log!
-                </div>
-                <div className="flex flex-col gap-2 sm:flex-row">
-                  <button
-                    onClick={onBackToLibrary}
-                    className="flex-1 rounded-xl border border-[#3a2e25] bg-[#1c1612] px-4 py-2.5 text-sm font-medium text-[#c8b9a6] transition hover:text-[#f5efe6]"
-                  >
-                    Back to Library
-                  </button>
-                  {nextRecommendedRoutine && (
-                    <button
-                      onClick={() => onLaunchRoutine(nextRecommendedRoutine.id)}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-gradient-to-b from-amber-400 to-amber-600 px-4 py-2.5 text-sm font-bold text-[#120f0d] transition hover:from-amber-300 hover:to-amber-500"
-                    >
-                      <Play className="h-3.5 w-3.5 fill-current" />
-                      Next: {nextRecommendedRoutine.id}
-                    </button>
-                  )}
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
