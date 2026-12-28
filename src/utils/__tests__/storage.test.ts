@@ -4,6 +4,7 @@ import {
   createEmptyProgress,
   DEFAULT_PREFERENCES,
   exportProgressJson,
+  importAndMergeProgressJson,
   importProgressJson,
   mergeProgress,
   recordLessonSession,
@@ -178,5 +179,68 @@ describe('single-lesson progress storage helpers', () => {
     const json = exportProgressJson(p);
     const restored = importProgressJson(json);
     expect(restored).toEqual(p);
+  });
+
+  it('smart-merges disjoint device backups idempotently, preserves local prefs, and unwraps unified Hub bundles', () => {
+    let deviceA = createEmptyProgress();
+    deviceA = {
+      ...deviceA,
+      preferences: { ...DEFAULT_PREFERENCES, pickingStyle: 'economy' },
+    };
+    deviceA = recordLessonSession(deviceA, {
+      lessonId: 'CP-01-S1',
+      durationSec: 180,
+      maxBpm: 120,
+      markCompleted: true,
+      now: new Date('2026-12-26T10:00:00'),
+    });
+
+    let deviceB = createEmptyProgress();
+    deviceB = updateLessonPersonalBest(deviceB, 'CP-01-S1', 140);
+    deviceB = toggleFavoriteLesson(deviceB, 'FP-01-S1');
+    deviceB = recordLessonSession(deviceB, {
+      lessonId: 'FP-01-S1',
+      durationSec: 240,
+      maxBpm: 152,
+      markCompleted: true,
+      now: new Date('2026-12-27T10:00:00'),
+    });
+
+    const exportedB = exportProgressJson(deviceB);
+    expect(JSON.parse(exportedB).appId).toBe('flatpickforge');
+
+    const mergedOnce = importAndMergeProgressJson(deviceA, exportedB);
+    expect(mergedOnce.completedLessonIds).toEqual(['CP-01-S1', 'FP-01-S1']);
+    expect(mergedOnce.favoriteLessonIds).toEqual(['FP-01-S1']);
+    expect(mergedOnce.personalBests['CP-01-S1']).toBe(140);
+    expect(mergedOnce.totalPracticeSec).toBe(420);
+    expect(mergedOnce.sessions).toHaveLength(2);
+    expect(mergedOnce.preferences.pickingStyle).toBe('economy');
+    expect(mergedOnce.streakDays).toBe(2);
+
+    // Idempotent re-import
+    const mergedTwice = importAndMergeProgressJson(mergedOnce, exportedB);
+    expect(mergedTwice.totalPracticeSec).toBe(420);
+    expect(mergedTwice.sessions).toHaveLength(2);
+
+    // Unwraps unified Hub bundle
+    const hubBundle = JSON.stringify({
+      bundleType: 'guitar-practice-hub-backup',
+      version: 1,
+      apps: {
+        flatpickforge: {
+          completedLessonIds: ['BV-01-S1'],
+          favoriteLessonIds: [],
+          personalBests: { 'BV-01-S1': 160 },
+          totalPracticeSec: 60,
+          sessions: [],
+          streakDays: 1,
+          lastPracticeDate: '2026-12-28',
+        },
+      },
+    });
+    const fromBundle = importAndMergeProgressJson(mergedTwice, hubBundle);
+    expect(fromBundle.completedLessonIds).toEqual(['CP-01-S1', 'FP-01-S1', 'BV-01-S1']);
+    expect(fromBundle.streakDays).toBe(3);
   });
 });

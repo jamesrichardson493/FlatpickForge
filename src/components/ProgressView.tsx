@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { CheckCircle2, Clock, Download, Flame, Trophy, Upload } from 'lucide-react';
 import type { UserProgress } from '../types/practice';
 import { ALL_LESSONS, CATEGORY_META, CATEGORY_ORDER, getLessonById } from '../data/routines';
-import { exportProgressJson, importProgressJson } from '../utils/storage';
+import { exportProgressJson, importAndMergeProgressJson } from '../utils/storage';
 import { formatTimeMMSS } from '../audio/metronomeMath';
 
 interface ProgressViewProps {
@@ -40,14 +40,18 @@ export function ProgressView({
     if (!file) return;
     try {
       const text = await file.text();
-      const parsed = importProgressJson(text);
-      onImportProgress(parsed);
+      const merged = importAndMergeProgressJson(progress, text);
+      const added = merged.completedLessonIds.length - progress.completedLessonIds.length;
+      onImportProgress(merged);
       setImportMsg({
         kind: 'ok',
-        text: `Imported ${parsed.completedLessonIds.length} mastered lessons.`,
+        text: `Merged backup: ${merged.completedLessonIds.length} mastered lessons (+${Math.max(0, added)} new).`,
       });
-    } catch {
-      setImportMsg({ kind: 'err', text: 'Could not parse backup JSON file.' });
+    } catch (err) {
+      setImportMsg({
+        kind: 'err',
+        text: err instanceof Error ? err.message : 'Could not parse backup JSON file.',
+      });
     } finally {
       e.target.value = '';
     }
@@ -125,7 +129,7 @@ export function ProgressView({
               className="inline-flex items-center gap-1.5 rounded-lg border border-[#3a2e25] bg-[#14100d] px-3 py-1.5 font-mono text-[10px] font-semibold text-[#c8b9a6] transition hover:border-sky-400/40 hover:text-sky-200"
             >
               <Upload className="h-3.5 w-3.5" />
-              Import JSON
+              Import / Merge JSON
             </button>
             <input
               ref={fileInputRef}
